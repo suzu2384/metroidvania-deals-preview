@@ -171,3 +171,66 @@
 :root[data-preview-design=e][data-preview-page=blog] .section-head h1{font-size:11px}
 :root[data-preview-design=e] .post-body h3{font-size:17px}
 }
+
+/* F/G/H: same approved wordmark, same editorial layout; compare site colors only.
+   Wordmark paths traced from the supplied white-letter logo, not generated text. */
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]){
+  --ink:#21314a;--muted:#526176;--paper:#fff;--on-accent:#fff;--subtle:var(--light);
+  --control-line:var(--line);--image-bg:var(--light);--tag-bg:var(--light);--tag-fg:var(--teal);
+  --hover-bg:var(--light);--cover-start:var(--light);--cover-end:var(--light);--cover-fg:var(--teal);
+  --shadow:0 2px 8px #15213e08;
+}
+:root[data-preview-design=f]{--bg:#f4f5f8;--light:#e9edf6;--line:#cdd5e2;--teal:#173e78;--edition:#16325c;--edition-accent:#e44a50;--mast:#ffffff;--map-color:#b8c8e0}
+:root[data-preview-design=g]{--bg:#edf4fb;--light:#e0effe;--line:#bfcfe6;--teal:#1d5fb3;--edition:#2456a0;--edition-accent:#eab441;--mast:#e7f0fd;--map-color:#a0c8ef}
+:root[data-preview-design=h]{--bg:#f8f3ef;--light:#f2e8f1;--line:#d9cbd9;--teal:#75478e;--edition:#543969;--edition-accent:#e17b59;--mast:#fff9f3;--map-color:#cab1d4}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h])[data-theme=dark]{
+  --ink:#edf1fa;--muted:#b6c1d5;--paper:#202a3b;--bg:#151e2d;--light:#2b3a50;--line:#43526c;--teal:#9dc5ff;--on-accent:#15213b;--mast:#202a3b;--edition:#314c79;--map-color:#7389aa;
+}
+:root[data-preview-design=g][data-theme=dark]{--bg:#102337;--paper:#1b3048;--light:#25425e;--line:#3e5f7d;--edition:#2c5b92;--map-color:#5789ba}
+:root[data-preview-design=h][data-theme=dark]{--bg:#231d2f;--paper:#31283e;--light:#44354f;--line:#66506c;--teal:#d4b5ee;--edition:#654879;--map-color:#936fa7}
+@media(prefers-color-scheme:dark){
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]):is(:not([data-theme]),[data-theme=auto]){
+ --ink:#edf1fa;--muted:#b6c1d5;--paper:#202a3b;--bg:#151e2d;--light:#2b3a50;--line:#43526c;--teal:#9dc5ff;--on-accent:#15213b;--mast:#202a3b;--edition:#314c79;--map-color:#7389aa;
+}
+:root[data-preview-design=g]:is(:not([data-theme]),[data-theme=auto]){--bg:#102337;--paper:#1b3048;--light:#25425e;--line:#3e5f7d;--edition:#2c5b92;--map-color:#5789ba}
+:root[data-preview-design=h]:is(:not([data-theme]),[data-theme=auto]){--bg:#231d2f;--paper:#31283e;--light:#44354f;--line:#66506c;--teal:#d4b5ee;--edition:#654879;--map-color:#936fa7}
+}
+.preview-approved-logo{display:none}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .brand>span{display:none}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .preview-approved-logo{display:block;width:244px;max-width:100%;height:auto;aspect-ratio:1016/320}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .brand{min-width:0;max-width:100%;padding:3px 5px;background:#fff;border-radius:5px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .site-header{background:var(--mast);border-bottom:4px solid var(--edition);box-shadow:inset 0 -1px var(--edition-accent)}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .header-inner{min-height:84px;gap:10px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .header-inner nav{gap:0;border:1px solid var(--edition);border-radius:2px;overflow:hidden}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .header-inner nav a{border-radius:0;padding:8px 13px;font-weight:850;color:var(--ink)}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .header-inner nav a.active{color:#fff;background:var(--edition);box-shadow:inset 0 -3px var(--edition-accent)}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) body{position:relative;isolation:isolate}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) body::before{content:"";position:fixed;right:0;bottom:0;z-index:-1;pointer-events:none;width:clamp(380px,52vw,940px);aspect-ratio:8/5;background:var(--map-color);mask:url("preview-map-blend.svg") center/contain no-repeat;opacity:.33}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .section-head{border-bottom:2px solid var(--edition);padding-bottom:3px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .section-head h1{border-left:6px solid var(--edition-accent);padding-left:8px;font-weight:900}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h])[data-preview-page=blog] .section-head{background:var(--edition);color:#fff;border-bottom:4px solid var(--edition-accent);padding:5px 10px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h])[data-preview-page=blog] .section-head h1{font-size:13px;border:0;padding:0;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h])[data-preview-page=blog] .section-head h1::before{content:"MEVA JOURNAL";font-size:clamp(20px,2.8vw,31px);font-weight:950;letter-spacing:-.02em;line-height:1.15}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h])[data-preview-page=blog] .section-head .muted{color:#fff}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .post-body h3{font-weight:850;line-height:1.4}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .post-body p,:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .unknown{color:var(--muted)}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .post-cover{border-bottom:3px solid var(--edition-accent)}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .post-body time{background:var(--edition);color:#fff;display:inline-block;padding:1px 7px;font-weight:800;letter-spacing:.04em}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .game-detail h2{border-top:2px solid var(--edition);border-bottom:1px solid var(--line);padding:2px 6px;background:var(--light);font-weight:850}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .game-detail h2::after{display:none}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) footer{border-top:3px solid var(--edition)}
+@media(min-width:801px){
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .posts>.post-card:first-child{grid-column:span 2;display:grid;grid-template-columns:minmax(155px,30%) minmax(0,1fr)}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .posts>.post-card:first-child .post-cover{height:100%;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:10px;gap:8px;border-bottom:0;border-right:3px solid var(--edition-accent)}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .posts>.post-card:first-child .post-cover-art{height:84px;justify-content:center;gap:3px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .posts>.post-card:first-child .post-cover-art .thumb{width:min(31%,60px);height:84px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .posts>.post-card:first-child .post-cover-label{flex:0;text-align:center;font-size:12px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .posts>.post-card:first-child h3{font-size:23px}
+}
+@media(max-width:640px){
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .header-inner{min-height:0;padding:5px 12px 0;gap:3px 6px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .preview-approved-logo{width:188px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .header-inner nav a{padding:4px 8px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) .section-head h1{padding-left:5px;border-left-width:4px}
+:root:is([data-preview-design=f],[data-preview-design=g],[data-preview-design=h]) body::before{width:90vw;opacity:.22}
+}
