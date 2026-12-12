@@ -1,0 +1,66 @@
+"""Build a disposable public preview. Never writes to production or its workflows."""
+import json, os, re, shutil
+from pathlib import Path
+from html import escape
+
+root = Path(__file__).resolve().parents[1]
+source = root / "production"
+out = root / "_site"
+source_sha = (root / "source.txt").read_text().strip()
+version = (source / "VERSION").read_text().strip()
+live = "https://suzu2384.github.io/metroidvania-deals/"
+preview = "https://suzu2384.github.io/metroidvania-deals-preview/"
+if out.exists():
+    shutil.rmtree(out)
+out.mkdir()
+for name in ("assets", "data"):
+    shutil.copytree(source / name, out / name)
+shutil.copy2(source / "index.html", out / "index.html")
+for name in ("games", "articles"):
+    shutil.copytree(source / "_seo" / name, out / name)
+for name in ("preview.css", "preview.js", "preview-map.svg"):
+    shutil.copy2(root / "overlay" / name, out / "assets" / name)
+
+def isolate_storage(s):
+    return s.replace("'meva-theme'", "'meva-preview-theme'").replace("'meva-library'", "'meva-preview-library'").replace('"meva-theme"', '"meva-preview-theme"').replace('"meva-library"', '"meva-preview-library"')
+
+app = out / "assets/app.js"
+app.write_text(isolate_storage(app.read_text()), encoding="utf-8")
+for file in out.rglob("*.html"):
+    relative = file.relative_to(out)
+    prefix = "../" * (len(relative.parts) - 1) or "./"
+    s = isolate_storage(file.read_text())
+    s = s.replace(live, preview)
+    s = re.sub(r'<link\b[^>]*\brel="(?:canonical|alternate|manifest|apple-touch-icon)"[^>]*>', "", s)
+    s = re.sub(r'<script type="application/ld\+json">.*?</script>', "", s, flags=re.S)
+    s = re.sub(r'<title>(.*?)</title>', r'<title>[デザイン確認用] \1</title>', s, count=1, flags=re.S)
+    s = s.replace("</head>", f'<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="{prefix}assets/preview.css?v={os.environ.get("GITHUB_SHA","local")}"><script src="{prefix}assets/preview.js?v={os.environ.get("GITHUB_SHA","local")}"></script></head>', 1)
+    s = s.replace('<strong>メヴァ<span class="accent">ディール</span></strong>', '<strong><span class="brand-me">メ</span><span class="brand-va">ヴァ</span><span class="accent brand-deals">ディール</span></strong>')
+    s = s.replace('<small>METROIDVANIA DEALS</small></span></a>', '<small><b>ME</b>TROID<b>VA</b>NIA <b>DEALS</b></small></span></a>')
+    if relative != Path("index.html"):
+        s = s.replace('<span><strong><span class="brand-me">', '<span class="brand-mark" aria-hidden="true">' + '<i></i>'*9 + '</span><span><strong><span class="brand-me">', 1)
+    bar = ('<aside class="preview-bar" aria-label="デザイン確認用"><div class="preview-inner">'
+           '<span class="preview-label">デザイン確認用</span>'
+           '<label for="preview-design" class="preview-sr">デザイン案</label>'
+           '<select id="preview-design"><option value="base">現行</option><option value="a">A 探索地図</option><option value="b">B ゲーム情報誌</option><option value="c">C データ図鑑</option></select>'
+           f'<a href="{live}" target="_blank" rel="noopener">本番 ↗</a>'
+           '</div></aside>')
+    s = s.replace('</header>', '</header>' + bar, 1)
+    s = re.sub(r'href="\./(feed(?:-[a-z0-9]+)?\.xml)"', lambda m: 'href="' + live + m.group(1) + '"', s)
+    s = s.replace('RSS購読</summary>', '本番RSS購読</summary>')
+    file.write_text(s, encoding="utf-8")
+# Allow crawlers to read noindex; do not publish a sitemap or a PWA manifest.
+(out / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+(out / ".nojekyll").touch()
+(out / "preview-build.json").write_text(json.dumps({"sourceCommit": source_sha, "sourceVersion": version, "previewCommit": os.environ.get("GITHUB_SHA","local")}, indent=2) + "\n")
+assert not (out / ".github").exists()
+assert not (out / "sitemap.xml").exists()
+assert not (out / "manifest.json").exists()
+assert "'meva-preview-library'" in app.read_text() and "'meva-library'" not in app.read_text()
+for file in out.rglob("*.html"):
+    s = file.read_text()
+    assert 'name="robots" content="noindex,nofollow,noarchive"' in s, file
+    assert 'class="preview-bar"' in s, file
+    assert 'rel="canonical"' not in s and 'application/ld+json' not in s, file
+    assert "'meva-theme'" not in s, file
+print("Preview built from", source_sha, "version", version)

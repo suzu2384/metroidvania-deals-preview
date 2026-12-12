@@ -1,0 +1,43 @@
+/* Preview-only controls; design variants never modify the production repository. */
+.preview-bar{background:var(--paper);border-bottom:1px dashed var(--control-line);font-size:11px;line-height:1.15;color:var(--muted)}
+.preview-inner{max-width:1120px;margin:auto;display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:3px 24px}
+.preview-label{font-weight:800;color:var(--ink);white-space:nowrap}
+.preview-inner select{width:auto;min-height:24px;height:24px;padding:1px 5px;font-size:11px;line-height:1.2}
+.preview-inner a{white-space:nowrap}
+.preview-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:640px){.preview-inner{padding:2px 12px;justify-content:space-between;gap:4px}}
+/* Shared masthead studies. Same dimensions, actual covers and all four prices retained. */
+:root[data-preview-design=a],:root[data-preview-design=b],:root[data-preview-design=c]{--preview-gold:#d6a344;--preview-band:var(--teal)}
+:root[data-preview-design=a] .brand-va,:root[data-preview-design=b] .brand-va,:root[data-preview-design=c] .brand-va{color:var(--teal)}
+:root[data-preview-design=a] .brand-deals,:root[data-preview-design=b] .brand-deals,:root[data-preview-design=c] .brand-deals{color:var(--ink)}
+:root[data-preview-design=a] .brand b,:root[data-preview-design=b] .brand b,:root[data-preview-design=c] .brand b{color:var(--teal)}
+:root[data-preview-design=a] .brand-mark i,:root[data-preview-design=b] .brand-mark i,:root[data-preview-design=c] .brand-mark i{background:var(--teal);border-radius:0}
+:root[data-preview-design=a] .brand-mark i:nth-child(5),:root[data-preview-design=b] .brand-mark i:nth-child(5),:root[data-preview-design=c] .brand-mark i:nth-child(5){background:var(--preview-gold)}
+/* A: exploration map journal. */
+:root[data-preview-design=a] .site-header{background:linear-gradient(90deg,var(--paper),var(--light));position:relative}
+:root[data-preview-design=a] .site-header:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:url("preview-map.svg") right 7% center/340px auto no-repeat}
+:root[data-preview-design=a] .header-inner{position:relative}
+:root[data-preview-design=a] .brand strong{letter-spacing:.035em;text-shadow:1px 1px var(--paper)}
+:root[data-preview-design=a] .header-inner nav a.active{box-shadow:inset 0 -3px var(--preview-gold)}
+:root[data-preview-design=a] .section-head h1,:root[data-preview-design=a] .detail h2{border-left:4px solid var(--teal);padding-left:8px}
+:root[data-preview-design=a] .section-head{border-bottom:1px solid var(--line);padding-bottom:2px}
+@media(min-width:1200px){:root[data-preview-design=a] body{background-image:url("preview-map.svg"),url("preview-map.svg");background-position:calc(50% - 665px) 160px,calc(50% + 665px) 430px;background-repeat:no-repeat;background-size:200px auto}}
+/* B: bright game magazine. */
+:root[data-preview-design=b] .site-header{background:linear-gradient(110deg,var(--light),var(--paper) 70%);box-shadow:inset 0 -3px var(--teal)}
+:root[data-preview-design=b] .brand strong{font-weight:1000;letter-spacing:-.025em;paint-order:stroke fill;-webkit-text-stroke:2px var(--paper);text-shadow:2px 2px var(--preview-gold)}
+:root[data-preview-design=b] .brand small{letter-spacing:.08em;font-weight:900}
+:root[data-preview-design=b] .header-inner nav a{border-radius:3px}
+:root[data-preview-design=b] .header-inner nav a.active{background:var(--teal);color:var(--on-accent);box-shadow:inset 0 -3px var(--preview-gold)}
+:root[data-preview-design=b] .section-head h1{background:var(--teal);color:var(--on-accent);padding:0 8px;border-radius:1px;box-shadow:3px 0 var(--preview-gold)}
+:root[data-preview-design=b] .detail h2{border-bottom:3px solid var(--teal);padding-bottom:2px}
+:root[data-preview-design=b] .post-cover-games{border-bottom:3px solid var(--preview-gold)}
+/* C: restrained catalog. */
+:root[data-preview-design=c] .site-header{background:var(--paper);border-bottom:2px solid var(--teal)}
+:root[data-preview-design=c] .brand strong{font-weight:800;letter-spacing:.07em}
+:root[data-preview-design=c] .brand small{letter-spacing:.13em}
+:root[data-preview-design=c] .header-inner nav a.active{background:none;border-radius:0;box-shadow:inset 0 -2px var(--teal)}
+:root[data-preview-design=c] .section-head h1{border-left:3px solid var(--teal);padding-left:7px}
+:root[data-preview-design=c] .section-head{border-bottom:2px solid var(--line)}
+:root[data-preview-design=c] .detail h2{border-bottom:1px solid var(--teal)}
+:root[data-preview-design=c] .game-card,:root[data-preview-design=c] .post-card{border-radius:2px;box-shadow:none}
+@media(max-width:640px){:root[data-preview-design=a] .site-header:before{background-size:190px auto;opacity:.09}}

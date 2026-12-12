@@ -1,0 +1,63 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),{spawn,spawnSync}=require('node:child_process'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../_site');
+const browser=['google-chrome','chromium','chromium-browser'].find(x=>spawnSync('which',[x]).status===0);
+if(!browser)throw Error('Chrome required');
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
+const server=http.createServer((req,res)=>{
+  let p=new URL(req.url,'http://localhost').pathname.replace(/^\/metroidvania-deals-preview\//,'');
+  const f=path.resolve(root,p+(p.endsWith('/')||p===''?'index.html':''));
+  if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404).end();return;}
+  res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);
+});
+const delay=ms=>new Promise(r=>setTimeout(r,ms));let chrome,profile,socket;
+async function main(){
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  let page;
+  for(let i=0;i<3&&!page;i++){
+    profile=fs.mkdtempSync(path.join(os.tmpdir(),'meva-preview-'));
+    chrome=spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+    for(let j=0;j<150&&!page;j++){
+      try{const port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];page=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(p=>p.type==='page');}catch{}
+      if(!page)await delay(100);
+    }
+    if(!page){chrome.kill();await delay(200);fs.rmSync(profile,{recursive:true,force:true});}
+  }
+  assert.ok(page,'Chrome startup');
+  socket=new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((r,j)=>{socket.addEventListener('open',r,{once:true});socket.addEventListener('error',j,{once:true});});
+  let seq=0;const pending=new Map();
+  socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const [r,j]=pending.get(m.id);pending.delete(m.id);m.error?j(Error(m.error.message)):r(m.result);}});
+  const call=(method,params={})=>new Promise((r,j)=>{const id=++seq;pending.set(id,[r,j]);socket.send(JSON.stringify({id,method,params}));});
+  const ev=async expression=>{const v=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(v.exceptionDetails)throw Error(v.exceptionDetails.exception?.description||v.exceptionDetails.text);return v.result.value;};
+  const wait=async expression=>{for(let i=0;i<120;i++){if(await ev(expression))return;await delay(100);}throw Error('Timeout '+expression);};
+  await call('Network.enable');await call('Network.setBlockedURLs',{urls:['https://*']});await call('Page.enable');
+  const url='http://127.0.0.1:'+server.address().port+'/metroidvania-deals-preview/';
+  await call('Page.navigate',{url:url+'?design=a#games'});
+  await wait('document.querySelectorAll(".game-card").length>10');
+  await ev('localStorage.setItem("meva-library",JSON.stringify({favorites:["production-test"]}));localStorage.setItem("meva-theme","production-test")');
+  for(const theme of ['light','dark']){
+    await ev('document.querySelector("#theme-select").value='+JSON.stringify(theme)+';document.querySelector("#theme-select").dispatchEvent(new Event("change"))');
+    for(const variant of ['base','a','b','c']){
+      await ev('document.querySelector("#preview-design").value='+JSON.stringify(variant)+';document.querySelector("#preview-design").dispatchEvent(new Event("change"))');
+      assert.equal(await ev('document.documentElement.dataset.previewDesign'),variant);
+      assert.equal(await ev('new URL(location.href).searchParams.get("design")'),variant);
+      for(const [width,height,cols] of [[1280,900,4],[375,667,1],[320,568,1]]){
+        await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await delay(80);
+        const m=await ev('(()=>{const c=document.querySelector(".game-card");return {fits:document.documentElement.scrollWidth<=innerWidth+1,first:c.getBoundingClientRect().bottom,cols:getComputedStyle(document.querySelector(".game-grid")).gridTemplateColumns.split(" ").length,prices:c.querySelectorAll(".card-offer").length}})()');
+        assert.ok(m.fits&&m.first<=height&&m.cols===cols&&m.prices===4,JSON.stringify({theme,variant,width,m}));
+      }
+    }
+  }
+  await ev('document.querySelector(".favorite-toggle").click()');
+  assert.equal(await ev('JSON.parse(localStorage.getItem("meva-library")).favorites[0]'),'production-test');
+  assert.equal(await ev('localStorage.getItem("meva-theme")'),'production-test');
+  assert.ok(await ev('!!localStorage.getItem("meva-preview-library")&&localStorage.getItem("meva-preview-theme")==="dark"'));
+  await ev('location.hash="#blog"');await wait('document.querySelectorAll(".post-card").length>0');
+  assert.equal(await ev('document.documentElement.dataset.previewDesign'),'c');
+  const html=await(await fetch(url+'articles/')).text();
+  assert.ok(html.includes('noindex,nofollow,noarchive')&&html.includes('preview-design'));
+  console.log('All 4 designs: light/dark, 3 viewports, 4-price cards, blog, storage isolation passed');
+}
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{socket?.close();chrome?.kill();server.close();await delay(250);try{if(profile)fs.rmSync(profile,{recursive:true,force:true});}catch{}});
+setTimeout(()=>{if(server.listening){chrome?.kill();process.exit(1)}},120000).unref();
