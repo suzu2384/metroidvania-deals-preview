@@ -38,7 +38,7 @@ async function main(){
   await ev('localStorage.setItem("meva-library",JSON.stringify({favorites:["production-test"]}));localStorage.setItem("meva-theme","production-test")');
   for(const theme of ['light','dark']){
     await ev('document.querySelector("#theme-select").value='+JSON.stringify(theme)+';document.querySelector("#theme-select").dispatchEvent(new Event("change"))');
-    for(const variant of ['base','a','b','c']){
+    for(const variant of ['base','a','b','c','d']){
       await ev('document.querySelector("#preview-design").value='+JSON.stringify(variant)+';document.querySelector("#preview-design").dispatchEvent(new Event("change"))');
       assert.equal(await ev('document.documentElement.dataset.previewDesign'),variant);
       assert.equal(await ev('new URL(location.href).searchParams.get("design")'),variant);
@@ -55,14 +55,26 @@ async function main(){
   assert.ok(await ev('!!localStorage.getItem("meva-preview-library")&&localStorage.getItem("meva-preview-theme")==="dark"'));
   await ev('document.querySelector(".game-card .game-cover-wrap a").click()');
   await wait('document.querySelector("#game-dialog").open');
-  assert.ok(await ev('document.querySelector("#game-dialog .share-bar").dataset.shareUrl.includes("design=c")'));
+  assert.ok(await ev('document.querySelector("#game-dialog .share-bar").dataset.shareUrl.includes("design=d")'));
+  assert.ok(await ev('getComputedStyle(document.querySelector(".game-detail h2"),"::before").content!=="none"'));
+  assert.equal(await ev('document.querySelectorAll(".detail-offer").length'),4);
+  for(const [width,height] of [[1280,900],[375,667],[320,568]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await delay(80);
+    assert.ok(await ev('(()=>{const d=document.querySelector("#game-dialog"),b=d.querySelector(".dialog-body");return d.getBoundingClientRect().width<=innerWidth&&b.scrollWidth<=b.clientWidth+1})()'),'D detail '+width);
+  }
   await ev('document.querySelector(".dialog-close").click()');
   await wait('!document.querySelector("#game-dialog").open');
   await ev('location.hash="#blog"');await wait('document.querySelectorAll(".post-card").length>0');
-  assert.equal(await ev('document.documentElement.dataset.previewDesign'),'c');
+  assert.equal(await ev('document.documentElement.dataset.previewDesign'),'d');
+  await wait('document.documentElement.dataset.previewPage==="blog"');
+  assert.ok(await ev('getComputedStyle(document.querySelector(".section-head h1"),"::after").content.includes("MEVA JOURNAL")'));
+  for(const [width,height] of [[1280,900],[375,667],[320,568]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await delay(80);
+    assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1'),'D blog '+width);
+  }
   const html=await(await fetch(url+'articles/')).text();
   assert.ok(html.includes('noindex,nofollow,noarchive')&&html.includes('preview-design'));
-  console.log('All 4 designs: light/dark, 3 viewports, 4-price cards, blog, storage isolation passed');
+  console.log('All 5 designs: light/dark, 3 viewports, 4-price cards, blog, storage isolation passed');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{socket?.close();chrome?.kill();server.close();await delay(250);try{if(profile)fs.rmSync(profile,{recursive:true,force:true});}catch{}});
 setTimeout(()=>{if(server.listening){chrome?.kill();process.exit(1)}},120000).unref();

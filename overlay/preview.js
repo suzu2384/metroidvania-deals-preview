@@ -1,13 +1,24 @@
 'use strict';
 (function(){
-  const variants=['base','a','b','c'];
+  const variants=['base','a','b','c','d'];
   function current(){
     const value=new URL(location.href).searchParams.get('design');
     return variants.includes(value)?value:'a';
   }
+  function page(){
+    const h=location.hash;
+    if(h.startsWith('#post/'))return 'article';
+    if(h.startsWith('#blog'))return 'blog';
+    const p=location.pathname;
+    if(/\/articles\/[^/]+\/(?:index\.html)?$/.test(p))return 'article';
+    if(/\/articles\/(?:index\.html)?$/.test(p))return 'blog';
+    if(/\/games\/[^/]+\/(?:index\.html)?$/.test(p))return 'game';
+    return 'games';
+  }
   function apply(){
     const variant=current();
     document.documentElement.dataset.previewDesign=variant;
+    document.documentElement.dataset.previewPage=page();
     const select=document.getElementById('preview-design');
     if(select)select.value=variant;
   }
@@ -30,5 +41,6 @@
       a.href=url.href;
     });
     window.addEventListener('popstate',apply);
+    window.addEventListener('hashchange',apply);
   });
 })();

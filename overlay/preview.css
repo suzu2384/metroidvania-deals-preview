@@ -41,3 +41,57 @@
 :root[data-preview-design=c] .detail h2{border-bottom:1px solid var(--teal)}
 :root[data-preview-design=c] .game-card,:root[data-preview-design=c] .post-card{border-radius:2px;box-shadow:none}
 @media(max-width:640px){:root[data-preview-design=a] .site-header:before{background-size:190px auto;opacity:.09}}
+
+/* D: unified exploration magazine. Keep existing A/B/C and baseline intact. */
+:root[data-preview-design=d]{--preview-gold:#d6a344;--preview-band:#176c63;--preview-grid:#087f7809;--preview-unknown:#677c83}
+:root[data-preview-design=d][data-theme=dark]{--preview-band:#285b54;--preview-grid:#79c6b30b;--preview-unknown:#b9cecd}
+@media(prefers-color-scheme:dark){:root[data-preview-design=d]:not([data-theme]),:root[data-preview-design=d][data-theme=auto]{--preview-band:#285b54;--preview-grid:#79c6b30b;--preview-unknown:#b9cecd}}
+:root[data-preview-design=d] .site-header{position:relative;background:linear-gradient(100deg,var(--paper),var(--light));box-shadow:inset 0 -2px var(--teal)}
+:root[data-preview-design=d] .site-header::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("preview-map-d.svg") right 12% center/320px auto no-repeat;opacity:.42}
+:root[data-preview-design=d] .header-inner{position:relative}
+:root[data-preview-design=d] .brand strong{font-weight:950;letter-spacing:.005em;text-shadow:1px 1px var(--paper),2px 2px var(--preview-gold)}
+:root[data-preview-design=d] .brand-me,:root[data-preview-design=d] .brand-va,:root[data-preview-design=d] .brand b{color:var(--teal)}
+:root[data-preview-design=d] .brand-deals{color:var(--ink)}
+:root[data-preview-design=d] .brand small{font-weight:850;letter-spacing:.09em}
+:root[data-preview-design=d] .brand-mark i{background:var(--teal);border-radius:0}
+:root[data-preview-design=d] .brand-mark i:nth-child(5){background:var(--preview-gold)}
+:root[data-preview-design=d] .header-inner nav{gap:2px;background:var(--preview-band);border-radius:4px;padding:2px}
+:root[data-preview-design=d] .header-inner nav a{color:#fff;border-radius:2px}
+:root[data-preview-design=d] .header-inner nav a.active{color:#fff;background:#ffffff1f;box-shadow:inset 0 -3px var(--preview-gold)}
+:root[data-preview-design=d] .section-head{border-bottom:2px solid var(--teal);padding-bottom:2px}
+:root[data-preview-design=d] .section-head h1{display:flex;align-items:center;gap:7px;min-width:0}
+:root[data-preview-design=d] .section-head h1::before,:root[data-preview-design=d] .game-detail h2::before,:root[data-preview-design=d][data-preview-page=game] .seo-page .detail h2::before{content:"";display:inline-block;flex:none;width:12px;height:12px;background:var(--teal);border:3px solid var(--preview-gold)}
+/* The map stays outside the cards and main reading surfaces. */
+@media(min-width:1320px){
+:root[data-preview-design=d] body{background-image:url("preview-map-d.svg"),url("preview-map-d.svg"),linear-gradient(var(--preview-grid) 1px,transparent 1px),linear-gradient(90deg,var(--preview-grid) 1px,transparent 1px);background-position:calc(50% - 685px) 170px,calc(50% + 685px) 420px,0 0,0 0;background-repeat:no-repeat,no-repeat,repeat,repeat;background-size:230px auto,230px auto,24px 24px,24px 24px}
+:root[data-preview-design=d] main.container{background:var(--bg)}
+}
+@media(max-width:640px){
+:root[data-preview-design=d] .site-header::before{background-position:right 6px top 4px;background-size:132px auto;opacity:.35}
+:root[data-preview-design=d] .header-inner nav{padding:1px;gap:1px}
+:root[data-preview-design=d] .brand strong{letter-spacing:0;text-shadow:1px 1px var(--preview-gold)}
+:root[data-preview-design=d] .brand small{letter-spacing:.045em}
+:root[data-preview-design=d] .section-head h1{gap:4px}
+}
+/* Blog: one editorial masthead, no oversized hero or artificial issue numbers. */
+:root[data-preview-design=d][data-preview-page=blog] .section-head{background:var(--preview-band);color:#fff;border:0;border-bottom:3px solid var(--preview-gold);padding:5px 10px;gap:5px}
+:root[data-preview-design=d][data-preview-page=blog] .section-head h1::before{display:none}
+:root[data-preview-design=d][data-preview-page=blog] .section-head h1{flex-wrap:wrap;gap:4px 10px;font-size:16px;color:#fff}
+:root[data-preview-design=d][data-preview-page=blog] .section-head h1::after{content:"MEVA JOURNAL";font-size:clamp(16px,2vw,25px);font-weight:950;letter-spacing:.035em;color:#fff;order:-1}
+:root[data-preview-design=d][data-preview-page=blog] .section-head .muted{color:#e4f4ef}
+:root[data-preview-design=d] .post-cover{border-bottom:3px solid var(--preview-gold)}
+:root[data-preview-design=d] .post-body h3{font-weight:850;letter-spacing:.005em}
+:root[data-preview-design=d] .post-body time,:root[data-preview-design=d][data-preview-page=article] article.detail>time{font-weight:750;letter-spacing:.06em;color:var(--teal)}
+:root[data-preview-design=d][data-preview-page=article] article.detail>h1{border-bottom:3px solid var(--teal);padding-bottom:8px;font-weight:850}
+:root[data-preview-design=d][data-preview-page=article] article.detail>time::before{content:"MEVA JOURNAL  /  ";color:var(--teal);font-weight:900;letter-spacing:.04em}
+:root[data-preview-design=d][data-preview-page=blog] .seo-page .detail>h1{border-bottom:3px solid var(--preview-gold);color:var(--teal);font-weight:900}
+/* Detail: restrained catalog rules, without brittle section numbering. */
+:root[data-preview-design=d] .game-detail h2,:root[data-preview-design=d][data-preview-page=game] .seo-page .detail h2{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--teal);padding-bottom:4px}
+:root[data-preview-design=d] .game-detail h2::after,:root[data-preview-design=d][data-preview-page=game] .seo-page .detail h2::after{display:none}
+:root[data-preview-design=d] .game-detail .detail-prices,:root[data-preview-design=d] .seo-price-table,:root[data-preview-design=d] .game-detail .profile-edition{border-radius:2px}
+:root[data-preview-design=d] .game-detail .detail-offer{border-bottom-color:var(--line)}
+:root[data-preview-design=d] .game-detail .detail-offer:last-child{border-bottom:0}
+:root[data-preview-design=d] .game-detail .detail-offer:nth-child(even){background:var(--light)}
+:root[data-preview-design=d] .card-offer:not(.card-filtered-out) .card-price.unknown,:root[data-preview-design=d] .detail-offer .unknown{color:var(--preview-unknown)}
+:root[data-preview-design=d] footer{border-top:2px solid var(--teal);background:linear-gradient(100deg,var(--paper),var(--light))}
+:root[data-preview-design=d] .footer-inner>div:first-child{border-left:4px solid var(--preview-gold);padding-left:9px}
