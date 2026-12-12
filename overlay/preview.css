@@ -95,3 +95,79 @@
 :root[data-preview-design=d] .card-offer:not(.card-filtered-out) .card-price.unknown,:root[data-preview-design=d] .detail-offer .unknown{color:var(--preview-unknown)}
 :root[data-preview-design=d] footer{border-top:2px solid var(--teal);background:linear-gradient(100deg,var(--paper),var(--light))}
 :root[data-preview-design=d] .footer-inner>div:first-child{border-left:4px solid var(--preview-gold);padding-left:9px}
+
+/* E: editorial masthead + one large bottom-right exploration map. */
+:root[data-preview-design=e]{--mag-ink:#143b3b;--mag-band:#155650;--mag-gold:#f2c76c;--mag-cream:#fff9e9;--mag-line:#92b7ad;--mag-muted:#526d70;--mag-unknown:#526d70;--mag-map:url("preview-map-e.svg")}
+:root[data-preview-design=e][data-theme=dark]{--mag-ink:#dfede8;--mag-band:#123b37;--mag-line:#547c71;--mag-muted:#b9cecd;--mag-unknown:#c0d3d1;--mag-map:url("preview-map-e-dark.svg")}
+@media(prefers-color-scheme:dark){:root[data-preview-design=e]:not([data-theme]),:root[data-preview-design=e][data-theme=auto]{--mag-ink:#dfede8;--mag-band:#123b37;--mag-line:#547c71;--mag-muted:#b9cecd;--mag-unknown:#c0d3d1;--mag-map:url("preview-map-e-dark.svg")}}
+:root[data-preview-design=e] body{background-color:var(--bg);background-image:var(--mag-map);background-repeat:no-repeat;background-position:right 18px bottom 12px;background-size:clamp(440px,43vw,820px) auto;background-attachment:fixed}
+:root[data-preview-design=e] .site-header{background:var(--mag-band);color:var(--mag-cream);border-bottom:4px solid var(--mag-gold);box-shadow:0 2px 0 var(--mag-band)}
+:root[data-preview-design=e] .header-inner{min-height:84px}
+:root[data-preview-design=e] .brand{color:var(--mag-cream);gap:12px}
+:root[data-preview-design=e] .brand>span:last-child::before{content:"メトロイドヴァニア専門情報誌";display:block;color:var(--mag-cream);font-size:10px;font-weight:750;letter-spacing:.13em;line-height:1.15}
+:root[data-preview-design=e] .brand strong{font-size:38px;font-weight:950;letter-spacing:-.035em;line-height:1.04;color:var(--mag-cream);text-shadow:2px 2px 0 #092b28}
+:root[data-preview-design=e] .brand-me,:root[data-preview-design=e] .brand-va{color:var(--mag-gold)}
+:root[data-preview-design=e] .brand-deals{color:var(--mag-cream)}
+:root[data-preview-design=e] .brand small{font-size:10px;color:#dcece3;font-weight:800;letter-spacing:.15em;line-height:1.3}
+:root[data-preview-design=e] .brand b{color:var(--mag-gold)}
+:root[data-preview-design=e] .brand-mark{grid-template-columns:repeat(3,13px);gap:2px}
+:root[data-preview-design=e] .brand-mark i{width:13px;height:13px;background:#c7e2d7;border-radius:0}
+:root[data-preview-design=e] .brand-mark i:nth-child(5){background:var(--mag-gold)}
+:root[data-preview-design=e] .header-inner nav{gap:0;border:1px solid #a8d0c36b;border-radius:0;background:#082c2820}
+:root[data-preview-design=e] .header-inner nav a{color:#fff;border-radius:0;padding:9px 14px}
+:root[data-preview-design=e] .header-inner nav a.active{color:#173c38;background:var(--mag-gold);box-shadow:inset 0 -3px #b88b37}
+:root[data-preview-design=e] .header-actions .theme-control select{background:var(--mag-cream);color:#183d38;border-color:#a8c6bc}
+:root[data-preview-design=e] .section-head{background:var(--paper);border-top:3px solid var(--mag-band);border-bottom:1px solid var(--mag-line);padding:2px 8px;margin-top:12px;gap:6px}
+:root[data-preview-design=e] .section-head h1{display:flex;align-items:center;gap:8px;color:var(--mag-ink);font-weight:900;letter-spacing:.015em;min-width:0}
+:root[data-preview-design=e][data-preview-page=games] .section-head h1::before{content:"CATALOG";display:inline-block;background:var(--mag-band);color:var(--mag-cream);font-size:10px;letter-spacing:.11em;font-weight:850;padding:3px 6px;line-height:1.2}
+:root[data-preview-design=e] .section-head .muted{color:var(--mag-muted)}
+:root[data-preview-design=e] .game-card{border-color:var(--mag-line)}
+:root[data-preview-design=e] .card-offer:not(.card-filtered-out) .card-price.unknown,:root[data-preview-design=e] .detail-offer .unknown{color:var(--mag-unknown)}
+:root[data-preview-design=e] .list-quick,:root[data-preview-design=e] .sort-row{background:var(--bg)}
+:root[data-preview-design=e] main>.note,:root[data-preview-design=e] #app>.note{background:var(--bg);padding:4px 0}
+:root[data-preview-design=e][data-preview-page=blog] .section-head{background:var(--mag-band);border:0;border-bottom:4px solid var(--mag-gold);color:var(--mag-cream);padding:7px 12px}
+:root[data-preview-design=e][data-preview-page=blog] .section-head h1{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;font-size:13px;color:var(--mag-cream);font-weight:650}
+:root[data-preview-design=e][data-preview-page=blog] .section-head h1::before{content:"MEVA JOURNAL";font-size:clamp(22px,3vw,36px);font-weight:950;line-height:1;letter-spacing:-.03em;color:var(--mag-cream)}
+:root[data-preview-design=e][data-preview-page=blog] .section-head .muted{color:var(--mag-cream)}
+:root[data-preview-design=e] .post-card{border-radius:0;border:1px solid var(--mag-line);box-shadow:none}
+:root[data-preview-design=e] .post-cover{background:var(--mag-band);color:var(--mag-cream);border-bottom:3px solid var(--mag-gold)}
+:root[data-preview-design=e] .post-cover-label{font-weight:850;letter-spacing:.045em}
+:root[data-preview-design=e] .post-body{padding:11px 14px}
+:root[data-preview-design=e] .post-body time{display:block;width:fit-content;background:var(--mag-band);color:var(--mag-cream);padding:2px 7px;font-size:11px;font-weight:800;letter-spacing:.08em;line-height:1.35;margin-bottom:5px}
+:root[data-preview-design=e] .post-body h3{font-weight:900;font-size:18px;line-height:1.35;min-height:0;-webkit-line-clamp:3;margin-bottom:7px;border-bottom:1px solid var(--mag-line);padding-bottom:5px}
+:root[data-preview-design=e] .post-body h3 a{color:var(--mag-ink)}
+:root[data-preview-design=e] .post-body p{min-height:0;-webkit-line-clamp:3}
+@media(min-width:801px){
+:root[data-preview-design=e] .posts>.post-card:first-child{grid-column:span 2;display:grid;grid-template-columns:minmax(155px,30%) minmax(0,1fr)}
+:root[data-preview-design=e] .posts>.post-card:first-child .post-cover{height:100%;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:10px;gap:8px;border-bottom:0;border-right:3px solid var(--mag-gold)}
+:root[data-preview-design=e] .posts>.post-card:first-child .post-cover-art{height:84px;justify-content:center;gap:3px}
+:root[data-preview-design=e] .posts>.post-card:first-child .post-cover-art .thumb{width:min(31%,60px);height:84px}
+:root[data-preview-design=e] .posts>.post-card:first-child .post-cover-label{flex:0;text-align:center;font-size:12px}
+:root[data-preview-design=e] .posts>.post-card:first-child .post-body h3{font-size:24px}
+}
+:root[data-preview-design=e][data-preview-page=article] article.detail>time{display:block;border-bottom:3px solid var(--mag-gold);background:var(--mag-band);color:var(--mag-cream);padding:5px 10px;font-weight:800;letter-spacing:.08em}
+:root[data-preview-design=e][data-preview-page=article] article.detail>time::before{content:"MEVA JOURNAL  /  ";font-weight:950}
+:root[data-preview-design=e][data-preview-page=article] article.detail>h1{font-weight:900;color:var(--mag-ink);border-bottom:2px solid var(--mag-band);padding:8px 0}
+:root[data-preview-design=e] .game-detail h2,:root[data-preview-design=e][data-preview-page=game] .seo-page .detail h2{border-top:2px solid var(--mag-band);border-bottom:1px solid var(--mag-line);padding:3px 8px;background:var(--light);font-weight:850}
+:root[data-preview-design=e] .game-detail h2::after,:root[data-preview-design=e][data-preview-page=game] .seo-page .detail h2::after{display:none}
+:root[data-preview-design=e] .game-detail .detail-prices,:root[data-preview-design=e] .game-detail .profile-edition{border-radius:0}
+:root[data-preview-design=e] .game-detail .detail-offer:nth-child(even){background:var(--light)}
+:root[data-preview-design=e] footer{background:var(--paper);border-top:3px solid var(--mag-band)}
+:root[data-preview-design=e] .footer-inner>div:first-child{border-left:5px solid var(--mag-gold);padding-left:9px}
+@media(max-width:640px){
+:root[data-preview-design=e] body{background-size:clamp(300px,95vw,530px) auto;background-position:right 0 bottom 0}
+:root[data-preview-design=e] .header-inner{min-height:0;padding:5px 12px 0;gap:3px 6px}
+:root[data-preview-design=e] .brand{gap:6px}
+:root[data-preview-design=e] .brand>span:last-child::before{font-size:8px;letter-spacing:.035em}
+:root[data-preview-design=e] .brand strong{font-size:25px;letter-spacing:-.055em}
+:root[data-preview-design=e] .brand small{font-size:8px;letter-spacing:.035em}
+:root[data-preview-design=e] .brand-mark{grid-template-columns:repeat(3,8px);gap:2px}
+:root[data-preview-design=e] .brand-mark i{width:8px;height:8px}
+:root[data-preview-design=e] .header-inner nav a{padding:4px 8px}
+:root[data-preview-design=e] .section-head{margin-top:8px;padding:2px 5px}
+:root[data-preview-design=e] .section-head h1{gap:4px;font-size:17px}
+:root[data-preview-design=e][data-preview-page=games] .section-head h1::before{font-size:8px;padding:3px 4px;letter-spacing:0}
+:root[data-preview-design=e][data-preview-page=blog] .section-head{padding:5px 7px}
+:root[data-preview-design=e][data-preview-page=blog] .section-head h1{font-size:11px}
+:root[data-preview-design=e] .post-body h3{font-size:17px}
+}

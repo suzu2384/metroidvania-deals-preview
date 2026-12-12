@@ -18,7 +18,7 @@ for name in ("assets", "data"):
 shutil.copy2(source / "index.html", out / "index.html")
 for name in ("games", "articles"):
     shutil.copytree(source / "_seo" / name, out / name)
-for name in ("preview.css", "preview.js", "preview-map.svg", "preview-map-d.svg"):
+for name in ("preview.css", "preview.js", "preview-map.svg", "preview-map-d.svg", "preview-map-e.svg", "preview-map-e-dark.svg"):
     shutil.copy2(root / "overlay" / name, out / "assets" / name)
 
 def isolate_storage(s):
@@ -46,7 +46,7 @@ for file in out.rglob("*.html"):
     bar = ('<aside class="preview-bar" aria-label="デザイン確認用"><div class="preview-inner">'
            '<span class="preview-label">デザイン確認用</span>'
            '<label for="preview-design" class="preview-sr">デザイン案</label>'
-           '<select id="preview-design"><option value="base">現行</option><option value="a">A 探索地図</option><option value="b">B ゲーム情報誌</option><option value="c">C データ図鑑</option><option value="d">D 統合案</option></select>'
+           '<select id="preview-design"><option value="base">現行</option><option value="a">A 探索地図</option><option value="b">B ゲーム情報誌</option><option value="c">C データ図鑑</option><option value="d">D 統合案</option><option value="e">E 雑誌・大判地図</option></select>'
            f'<a href="{live}" target="_blank" rel="noopener">本番 ↗</a>'
            '</div></aside>')
     s = s.replace('</header>', '</header>' + bar, 1)

@@ -1,6 +1,6 @@
 'use strict';
 (function(){
-  const variants=['base','a','b','c','d'];
+  const variants=['base','a','b','c','d','e'];
   function current(){
     const value=new URL(location.href).searchParams.get('design');
     return variants.includes(value)?value:'a';
