@@ -53,6 +53,11 @@ async function main(){
   assert.equal(await ev('JSON.parse(localStorage.getItem("meva-library")).favorites[0]'),'production-test');
   assert.equal(await ev('localStorage.getItem("meva-theme")'),'production-test');
   assert.ok(await ev('!!localStorage.getItem("meva-preview-library")&&localStorage.getItem("meva-preview-theme")==="dark"'));
+  await ev('document.querySelector(".game-card .game-cover-wrap a").click()');
+  await wait('document.querySelector("#game-dialog").open');
+  assert.ok(await ev('document.querySelector("#game-dialog .share-bar").dataset.shareUrl.includes("design=c")'));
+  await ev('document.querySelector(".dialog-close").click()');
+  await wait('!document.querySelector("#game-dialog").open');
   await ev('location.hash="#blog"');await wait('document.querySelectorAll(".post-card").length>0');
   assert.equal(await ev('document.documentElement.dataset.previewDesign'),'c');
   const html=await(await fetch(url+'articles/')).text();

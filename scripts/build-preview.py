@@ -25,7 +25,11 @@ def isolate_storage(s):
     return s.replace("'meva-theme'", "'meva-preview-theme'").replace("'meva-library'", "'meva-preview-library'").replace('"meva-theme"', '"meva-preview-theme"').replace('"meva-library"', '"meva-preview-library"')
 
 app = out / "assets/app.js"
-app.write_text(isolate_storage(app.read_text()), encoding="utf-8")
+app_js = isolate_storage(app.read_text())
+old_share = "const url=new URL(path,location.href).href;"
+assert app_js.count(old_share) == 1
+app_js = app_js.replace(old_share, "const target=new URL(path,location.href);target.searchParams.set('design',document.documentElement.dataset.previewDesign||'a');const url=target.href;")
+app.write_text(app_js, encoding="utf-8")
 for file in out.rglob("*.html"):
     relative = file.relative_to(out)
     prefix = "../" * (len(relative.parts) - 1) or "./"
