@@ -47,8 +47,8 @@ async function main(){
         const m=await ev('(()=>{const c=document.querySelector(".game-card");return {fits:document.documentElement.scrollWidth<=innerWidth+1,first:c.getBoundingClientRect().bottom,cols:getComputedStyle(document.querySelector(".game-grid")).gridTemplateColumns.split(" ").length,prices:c.querySelectorAll(".card-offer").length}})()');
         assert.ok(m.fits&&m.first<=height&&m.cols===cols&&m.prices===4,JSON.stringify({theme,variant,width,m}));
         if(variant==='j2r'){
-          const layout=await ev('(()=>{const b=document.querySelector(".brand").getBoundingClientRect(),n=document.querySelector(".header-inner nav").getBoundingClientRect(),h=document.querySelector(".section-head"),t=h.querySelector("h1");return {right:b.left>=n.right-1,top:n.top<=b.top+1,blue:getComputedStyle(h).backgroundColor,accent:getComputedStyle(t).borderLeftWidth,title:getComputedStyle(t,"::before").content}})()');
-          assert.ok(layout.right&&layout.top&&layout.blue==="rgb(33, 75, 145)"&&layout.accent==="0px"&&layout.title.includes("GAME CATALOG"),JSON.stringify(layout));
+          const layout=await ev('(()=>{const b=document.querySelector(".brand").getBoundingClientRect(),n=document.querySelector(".header-inner nav").getBoundingClientRect(),h=document.querySelector(".section-head"),t=h.querySelector("h1"),a=document.querySelector(".header-inner nav a");return {right:b.left>=n.right-1,center:Math.abs((n.top+n.bottom-b.top-b.bottom)/2)<=1,blue:getComputedStyle(h).backgroundColor,accent:getComputedStyle(t).borderLeftWidth,title:getComputedStyle(t,"::before").content,height:h.getBoundingClientRect().height,icon:getComputedStyle(a,"::before").maskImage,rounded:getComputedStyle(a).borderBottomLeftRadius}})()');
+          assert.ok(layout.right&&layout.center&&layout.height===(width<=640?54:50)&&layout.icon!=="none"&&layout.rounded==="8px"&&layout.blue==="rgb(33, 75, 145)"&&layout.accent==="0px"&&layout.title.includes("GAME CATALOG"),JSON.stringify(layout));
         }
       }
     }
@@ -119,7 +119,10 @@ async function main(){
     for(const [width,height] of [[1920,1080],[1280,900],[375,667],[320,568]]){
       await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await delay(80);
       assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1'),'Print blog '+variant+' '+width);
-      if(variant==='j2r')assert.ok(await ev('(()=>{const h=document.querySelector(".section-head"),t=h.querySelector("h1");return getComputedStyle(h).backgroundColor==="rgb(33, 75, 145)"&&getComputedStyle(t).borderLeftWidth==="0px"&&getComputedStyle(t,"::before").content.includes("MEVA JOURNAL")})()'));
+      if(variant==='j2r'){
+        const heading=await ev('(()=>{const h=document.querySelector(".section-head"),t=h.querySelector("h1");return {height:h.getBoundingClientRect().height,blue:getComputedStyle(h).backgroundColor,accent:getComputedStyle(t).borderLeftWidth,title:getComputedStyle(t,"::before").content,fits:t.scrollWidth<=t.clientWidth+1&&t.scrollHeight<=t.clientHeight+1}})()');
+        assert.ok(heading.height===(width<=640?54:50)&&heading.blue==="rgb(33, 75, 145)"&&heading.accent==="0px"&&heading.title.includes("MEVA JOURNAL")&&heading.fits,JSON.stringify(heading));
+      }
     }
     await ev('location.hash="#games"');await wait('document.querySelectorAll(".game-card").length>10');
     await ev('document.querySelector(".game-card .game-cover-wrap a").click()');await wait('document.querySelector("#game-dialog").open');
