@@ -47,7 +47,7 @@ for file in out.rglob("*.html"):
     bar = ('<aside class="preview-bar" aria-label="デザイン確認用"><div class="preview-inner">'
            '<span class="preview-label">デザイン確認用</span>'
            '<label for="preview-design" class="preview-sr">デザイン案</label>'
-           '<select id="preview-design"><option value="base">現行</option><option value="a">A 探索地図</option><option value="b">B ゲーム情報誌</option><option value="c">C データ図鑑</option><option value="d">D 統合案</option><option value="e">E 雑誌・大判地図</option><option value="f">F ネイビー・赤</option><option value="g">G ブルー・黄</option><option value="h">H 紫・コーラル</option><option value="i">I 王道情報誌</option><option value="j">J ポップ週刊誌</option><option value="k">K 専門図鑑誌</option></select>'
+           '<select id="preview-design"><option value="base">現行</option><option value="a">A 探索地図</option><option value="b">B ゲーム情報誌</option><option value="c">C データ図鑑</option><option value="d">D 統合案</option><option value="e">E 雑誌・大判地図</option><option value="f">F ネイビー・赤</option><option value="g">G ブルー・黄</option><option value="h">H 紫・コーラル</option><option value="i">I 王道情報誌</option><option value="j">J ポップ週刊誌</option><option value="j1">J-1 控えめな丸み</option><option value="j2">J-2 適度な丸み</option><option value="j3">J-3 強めの丸み</option><option value="k">K 専門図鑑誌</option></select>'
            f'<a href="{live}" target="_blank" rel="noopener">本番 ↗</a>'
            '</div></aside>')
     s = s.replace('</header>', '</header>' + bar, 1)
