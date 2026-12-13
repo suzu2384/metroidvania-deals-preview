@@ -17,10 +17,12 @@
   }
   function apply(){
     const variant=current();
+    const previous=document.documentElement.dataset.previewDesign;
     document.documentElement.dataset.previewDesign=variant;
     document.documentElement.dataset.previewPage=page();
     const select=document.getElementById('preview-design');
     if(select)select.value=variant;
+    if(previous!==variant)document.dispatchEvent(new Event('meva-preview-design-change'));
   }
   apply();
   document.addEventListener('DOMContentLoaded',()=>{

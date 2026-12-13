@@ -416,3 +416,38 @@
 :root[data-preview-design=j2r] .game-card,:root[data-preview-design=j2r] .post-card{background:rgba(255,255,255,.66)}
 :root[data-preview-design=j2r] .game-card .card-body,:root[data-preview-design=j2r] .post-body{background:transparent}
 }
+
+/* J-2 final detail polish: keep the approved masthead, map and card geometry. */
+.preview-footer-backup[hidden],.preview-static-backup{display:none}
+:root[data-preview-design=j2r] .settings-link,:root[data-preview-design=j2r] .blog-rss{display:none}
+:root[data-preview-design=j2r] .preview-static-backup{display:block}
+:root[data-preview-design=j2r] .preview-footer-backup{flex-basis:100%;max-width:100%;min-width:0;border:1px solid #a1afc4;border-radius:8px;background:#fff;color:var(--ink);padding:0 10px}
+:root[data-preview-design=j2r] .preview-footer-backup>summary{cursor:pointer;font-weight:800;color:var(--print);padding:8px 0}
+:root[data-preview-design=j2r] .preview-backup-body{border-top:1px solid #dce4ed;padding:10px 0}
+:root[data-preview-design=j2r] .preview-backup-body .my-section{border:0;box-shadow:none;margin:0;padding:0;background:#fff;max-width:100%}
+:root[data-preview-design=j2r] .preview-backup-body .my-section+.my-section:not([hidden]){border-top:1px solid #dce4ed;margin-top:12px;padding-top:10px}
+:root[data-preview-design=j2r] .preview-backup-body h2{font-size:15px;color:var(--print)}
+:root[data-preview-design=j2r] .preview-backup-body .my-backup{max-width:420px;width:100%;min-width:0}
+:root[data-preview-design=j2r] .preview-backup-body #my-export,:root[data-preview-design=j2r] .preview-backup-body #my-import-apply{border:1px solid var(--print);color:var(--print);border-radius:4px;font-weight:750}
+:root[data-preview-design=j2r] .preview-backup-body #my-import-apply{background:#f0c84b;border-color:#d4a92c;color:#172d51}
+:root[data-preview-design=j2r] .filter-top input[type=search]{border:1px solid #8298ba;border-radius:6px;background:#fff}
+:root[data-preview-design=j2r] .filter-toggle{background:var(--print);border-color:var(--print);color:#fff;border-radius:6px}
+:root[data-preview-design=j2r] .filter-toggle[aria-expanded=true],:root[data-preview-design=j2r] .filter-toggle.has-filters{background:#f0c84b;border-color:#d4a92c;color:#172d51}
+:root[data-preview-design=j2r] .list-copy,:root[data-preview-design=j2r] .sort-controls select{background:#fff;border-color:#8298ba;color:var(--print)}
+:root[data-preview-design=j2r] .filter-options{border:1px solid #a1afc4;border-top:3px solid var(--print);border-radius:8px;background:#fff}
+:root[data-preview-design=j2r] .filter-options legend{color:var(--print)}
+:root[data-preview-design=j2r] .game-dialog{border:1px solid var(--print);border-radius:8px}
+:root[data-preview-design=j2r] .dialog-bar{background:var(--print);border-bottom:3px solid var(--spot)}
+:root[data-preview-design=j2r] .dialog-bar strong{color:#fff;font-weight:850}
+:root[data-preview-design=j2r] .dialog-close{background:#fff;color:var(--print);border-color:#fff;border-radius:6px}
+:root[data-preview-design=j2r] .game-detail h2{background:var(--print);color:#fff;border:0;border-bottom:3px solid var(--spot);padding:4px 8px}
+:root[data-preview-design=j2r] .game-detail h2::before{content:none}
+:root[data-preview-design=j2r] .detail-prices{border-color:#a1afc4}
+:root[data-preview-design=j2r] .detail-platform{background:#e9edf4;color:#29476b;text-align:center;border-radius:4px;padding:3px 1px;font-size:11px;font-weight:800}
+:root[data-preview-design=j2r] .detail-store{border-color:#8298ba;color:var(--print);border-radius:4px}
+:root[data-preview-design=j2r] .card-price.unknown,:root[data-preview-design=j2r] .detail-offer .unknown{color:#626d7c;font-weight:500}
+:root[data-preview-design=j2r] .thumb{background:#edf2f8;color:#536b8b}
+:root[data-preview-design=j2r] .thumb-symbol,:root[data-preview-design=j2r] .thumb::after{display:none}
+:root[data-preview-design=j2r] .thumb::before{content:"";position:absolute;inset:13%;background:url("preview-thumb-placeholder.svg") center/contain no-repeat;pointer-events:none}
+:root[data-preview-design=j2r] .game-card .thumb::before,:root[data-preview-design=j2r] .detail-hero>.thumb::before{inset:8% 12% 27%}
+:root[data-preview-design=j2r] .game-card .thumb::after,:root[data-preview-design=j2r] .detail-hero>.thumb::after{content:"画像未取得";display:block;position:absolute;left:0;right:0;bottom:16%;width:auto;height:auto;border:0;box-shadow:none;text-align:center;color:#536b8b;font-size:10px;font-weight:700;line-height:1.2}

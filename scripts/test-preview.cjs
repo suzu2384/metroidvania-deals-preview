@@ -139,6 +139,35 @@ async function main(){
     }
     await ev('document.querySelector(".dialog-close").click()');await wait('!document.querySelector("#game-dialog").open');
   }
+  // J-2 footer backup: real import/export, legacy link compatibility, no duplicate IDs.
+  await ev('location.hash="#settings"');
+  await wait('location.hash==="#games"&&document.querySelector("#preview-footer-backup").open');
+  assert.ok(await ev('!document.querySelector(".settings-page")&&document.querySelectorAll("#my-export").length===1&&getComputedStyle(document.querySelector(".settings-link")).display==="none"'));
+  for(const [width,height] of [[1280,900],[375,667],[320,568]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await delay(80);
+    assert.ok(await ev('(()=>{const d=document.querySelector("#preview-footer-backup");return d.scrollWidth<=d.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1})()'),'Footer backup '+width);
+  }
+  await ev('document.querySelector("#my-import-apply").click()');
+  assert.equal(await ev('document.querySelector("#my-backup-status").textContent'),'ファイルを選択してください。');
+  await ev('window.confirm=()=>true;window.previewTestExport=null;const originalCreate=URL.createObjectURL;URL.createObjectURL=b=>{window.previewTestExport=b;return originalCreate.call(URL,b)};const aClick=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(!this.download)return aClick.call(this)};document.querySelector("#my-export").click()');
+  assert.ok(await ev('(async()=>window.previewTestExport instanceof Blob&&JSON.parse(await window.previewTestExport.text()).schemaVersion===1)()'));
+  await ev('(()=>{const d=new DataTransfer();d.items.add(new File([JSON.stringify({schemaVersion:1,favorites:["preview-test-backup"],owned:["preview-test-backup|Switch"],candidates:["preview-test-backup|Steam"],queries:[{name:"テスト",hash:"#games?q=test"}]})],"backup.json",{type:"application/json"}));document.querySelector("#my-import").files=d.files;document.querySelector("#my-import-apply").click()})()');
+  await wait('document.querySelector("#my-backup-status").textContent==="復元しました。"');
+  assert.ok(await ev('(()=>{const x=JSON.parse(localStorage.getItem("meva-preview-library"));return x.favorites.includes("preview-test-backup")&&x.owned.includes("preview-test-backup|Switch")&&x.candidates.includes("preview-test-backup|Steam")&&x.queries.some(q=>q.name==="テスト")&&JSON.parse(localStorage.getItem("meva-library")).favorites[0]==="production-test"})()'));
+  assert.ok(await ev('getComputedStyle(document.querySelector(".filter-toggle")).backgroundColor==="rgb(33, 75, 145)"'));
+  await ev('document.querySelector("#g-toggle").click()');
+  assert.ok(await ev('!document.querySelector("#g-options").hidden&&getComputedStyle(document.querySelector(".filter-toggle")).backgroundColor==="rgb(240, 200, 75)"'));
+  await ev('document.querySelector("#g-toggle").click()');
+  assert.ok(await ev('getComputedStyle(document.querySelector(".game-card .thumb"),"::before").backgroundImage.includes("preview-thumb-placeholder.svg")'));
+  await ev('document.querySelector(".game-card .game-cover-wrap a").click()');await wait('document.querySelector("#game-dialog").open');
+  assert.ok(await ev('getComputedStyle(document.querySelector(".dialog-bar")).backgroundColor==="rgb(33, 75, 145)"&&getComputedStyle(document.querySelector(".game-detail h2")).color==="rgb(255, 255, 255)"'));
+  await ev('document.querySelector(".dialog-close").click()');await wait('!document.querySelector("#game-dialog").open');
+  await ev('document.querySelector("#preview-design").value="base";document.querySelector("#preview-design").dispatchEvent(new Event("change"));location.hash="#settings"');
+  await wait('!!document.querySelector(".settings-page")');
+  assert.ok(await ev('document.querySelector("#preview-footer-backup").hidden&&document.querySelectorAll("#my-export").length===1'));
+  await ev('document.querySelector("#preview-design").value="j2r";document.querySelector("#preview-design").dispatchEvent(new Event("change"))');
+  await wait('location.hash==="#games"&&document.querySelector("#preview-footer-backup").open');
+  assert.ok(await ev('document.querySelectorAll("#my-export").length===1'));
   const html=await(await fetch(url+'articles/')).text();
   assert.ok(html.includes('noindex,nofollow,noarchive')&&html.includes('preview-design'));
   console.log('All 16 designs: theme isolation and layout, 3 viewports, 4-price cards, blog, storage isolation passed');
