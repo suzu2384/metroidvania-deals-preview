@@ -44,6 +44,20 @@ for file in out.rglob("*.html"):
     if relative != Path("index.html"):
         s = s.replace('<span><strong><span class="brand-me">', '<span class="brand-mark" aria-hidden="true">' + '<i></i>'*9 + '</span><span><strong><span class="brand-me">', 1)
     s = re.sub(r'(<a class="brand"[^>]*>)(.*?)(</a>)', lambda m: m.group(1) + m.group(2) + f'<img class="preview-approved-logo" src="{prefix}assets/preview-approved-logo.svg" alt="メヴァディール METROIDVANIA DEALS" width="1016" height="320">' + m.group(3), s, count=1, flags=re.S)
+    # Use actual SVG and label elements rather than masked pseudo-elements.
+    nav_icons = {
+        "ゲーム一覧": '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+        "ブログ": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>',
+    }
+    def decorate_nav(match):
+        nav = match.group(0)
+        for label, shapes in nav_icons.items():
+            icon = '<svg class="preview-nav-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + shapes + '</svg>'
+            nav = re.sub(r'(>)(\s*' + re.escape(label) + r'\s*)(</a>)', lambda m: m.group(1) + icon + '<span class="preview-nav-label">' + m.group(2).strip() + '</span>' + m.group(3), nav)
+        return nav
+    s = re.sub(r'<nav\b[^>]*>.*?</nav>', decorate_nav, s, count=1, flags=re.S)
+    if relative == Path("index.html"):
+        assert s.count('class="preview-nav-icon"') == 2
     bar = ('<aside class="preview-bar" aria-label="デザイン確認用"><div class="preview-inner">'
            '<span class="preview-label">デザイン確認用</span>'
            '<label for="preview-design" class="preview-sr">デザイン案</label>'
