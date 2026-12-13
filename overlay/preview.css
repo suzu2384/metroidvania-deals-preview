@@ -406,3 +406,7 @@
 @media(max-width:640px){
 :root[data-preview-design=j2r] .header-inner nav a .preview-nav-icon{width:20px;height:20px}
 }
+
+/* Approved original exploration map; faint fixed background, only J-2 revised. */
+:root[data-preview-design=j2r] body::before{background:transparent url("preview-map-original.svg") right bottom/contain no-repeat;mask:none;-webkit-mask:none;width:clamp(380px,52vw,940px);aspect-ratio:1166/428;right:0;bottom:0;opacity:.14;filter:saturate(.82)}
+@media(max-width:640px){:root[data-preview-design=j2r] body::before{width:92vw;opacity:.09}}

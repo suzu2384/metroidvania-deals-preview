@@ -18,7 +18,7 @@ for name in ("assets", "data"):
 shutil.copy2(source / "index.html", out / "index.html")
 for name in ("games", "articles"):
     shutil.copytree(source / "_seo" / name, out / name)
-for name in ("preview.css", "preview.js", "preview-map.svg", "preview-map-d.svg", "preview-map-e.svg", "preview-map-e-dark.svg", "preview-approved-logo.svg", "preview-map-blend.svg"):
+for name in ("preview.css", "preview.js", "preview-map.svg", "preview-map-d.svg", "preview-map-e.svg", "preview-map-e-dark.svg", "preview-approved-logo.svg", "preview-map-blend.svg", "preview-map-original.svg"):
     shutil.copy2(root / "overlay" / name, out / "assets" / name)
 
 def isolate_storage(s):
