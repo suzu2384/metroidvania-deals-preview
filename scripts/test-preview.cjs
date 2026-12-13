@@ -158,8 +158,9 @@ async function main(){
   await ev('document.querySelector("#g-toggle").click()');
   assert.ok(await ev('!document.querySelector("#g-options").hidden&&getComputedStyle(document.querySelector(".filter-toggle")).backgroundColor==="rgb(240, 200, 75)"'));
   await ev('document.querySelector("#g-toggle").click()');
-  assert.ok(await ev('getComputedStyle(document.querySelector(".game-card .thumb"),"::before").backgroundImage.includes("preview-thumb-placeholder.svg")'));
+  assert.ok(await ev('getComputedStyle(document.querySelector(".game-card .thumb")).backgroundImage.includes("preview-cover-approved.svg")&&getComputedStyle(document.querySelector(".game-card .thumb"),"::after").content==="none"'));
   await ev('document.querySelector(".game-card .game-cover-wrap a").click()');await wait('document.querySelector("#game-dialog").open');
+  assert.ok(await ev('getComputedStyle(document.querySelector(".detail-hero .thumb")).backgroundImage.includes("preview-cover-approved.svg")'));
   assert.ok(await ev('getComputedStyle(document.querySelector(".dialog-bar")).backgroundColor==="rgb(33, 75, 145)"&&getComputedStyle(document.querySelector(".game-detail h2")).color==="rgb(255, 255, 255)"'));
   await ev('document.querySelector(".dialog-close").click()');await wait('!document.querySelector("#game-dialog").open');
   await ev('document.querySelector("#preview-design").value="base";document.querySelector("#preview-design").dispatchEvent(new Event("change"));location.hash="#settings"');

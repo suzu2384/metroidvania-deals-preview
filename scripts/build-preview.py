@@ -1,5 +1,5 @@
 """Build a disposable public preview. Never writes to production or its workflows."""
-import json, os, re, shutil
+import json, os, re, shutil, base64, lzma, hashlib
 from pathlib import Path
 from html import escape
 
@@ -20,6 +20,11 @@ for name in ("games", "articles"):
     shutil.copytree(source / "_seo" / name, out / name)
 for name in ("preview.css", "preview.js", "preview-map.svg", "preview-map-d.svg", "preview-map-e.svg", "preview-map-e-dark.svg", "preview-approved-logo.svg", "preview-map-blend.svg", "preview-map-original.svg", "preview-thumb-placeholder.svg"):
     shutil.copy2(root / "overlay" / name, out / "assets" / name)
+
+# Decode the exact approved vector asset; fail if even one byte differs.
+cover = lzma.decompress(base64.b64decode((root / "overlay" / "preview-cover-approved.svg.xz.b64").read_text().strip(), validate=True))
+assert hashlib.sha256(cover).hexdigest() == "2d34007db48ae837d437a280665743b2fd52f63e44eefe8284986ff77a29b53a"
+(out / "assets" / "preview-cover-approved.svg").write_bytes(cover)
 
 def isolate_storage(s):
     return s.replace("'meva-theme'", "'meva-preview-theme'").replace("'meva-library'", "'meva-preview-library'").replace('"meva-theme"', '"meva-preview-theme"').replace('"meva-library"', '"meva-preview-library"')

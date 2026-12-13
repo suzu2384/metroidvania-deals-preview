@@ -446,8 +446,5 @@
 :root[data-preview-design=j2r] .detail-platform{background:#e9edf4;color:#29476b;text-align:center;border-radius:4px;padding:3px 1px;font-size:11px;font-weight:800}
 :root[data-preview-design=j2r] .detail-store{border-color:#8298ba;color:var(--print);border-radius:4px}
 :root[data-preview-design=j2r] .card-price.unknown,:root[data-preview-design=j2r] .detail-offer .unknown{color:#626d7c;font-weight:500}
-:root[data-preview-design=j2r] .thumb{background:#edf2f8;color:#536b8b}
-:root[data-preview-design=j2r] .thumb-symbol,:root[data-preview-design=j2r] .thumb::after{display:none}
-:root[data-preview-design=j2r] .thumb::before{content:"";position:absolute;inset:13%;background:url("preview-thumb-placeholder.svg") center/contain no-repeat;pointer-events:none}
-:root[data-preview-design=j2r] .game-card .thumb::before,:root[data-preview-design=j2r] .detail-hero>.thumb::before{inset:8% 12% 27%}
-:root[data-preview-design=j2r] .game-card .thumb::after,:root[data-preview-design=j2r] .detail-hero>.thumb::after{content:"画像未取得";display:block;position:absolute;left:0;right:0;bottom:16%;width:auto;height:auto;border:0;box-shadow:none;text-align:center;color:#536b8b;font-size:10px;font-weight:700;line-height:1.2}
+:root[data-preview-design=j2r] .thumb{background:#435f7c url("preview-cover-approved.svg") center/contain no-repeat;color:#f6f8fb}
+:root[data-preview-design=j2r] .thumb-symbol,:root[data-preview-design=j2r] .thumb::before,:root[data-preview-design=j2r] .thumb::after{display:none;content:none}
