@@ -1,0 +1,24 @@
+/* Phase 2 only: never loaded by the production site or normal game list. */
+.mascot-preview-footer{font-size:12px;text-align:center;margin:12px auto;color:#536b8b}
+.mascot-empty{display:flex;align-items:center;justify-content:center;gap:18px;text-align:left;padding:18px 14px;min-height:142px;background:rgba(255,255,255,.92)}
+.mascot-character{display:block;height:104px;width:auto;flex:none;object-fit:contain}
+:root[data-mascot-size=small] .mascot-character{height:72px}
+.mascot-copy{min-width:0;max-width:410px;line-height:1.5}
+.mascot-copy strong{color:#214b91;font-size:16px;display:block}
+.mascot-copy p{font-size:13px;margin:6px 0 10px}
+.mascot-copy .secondary,.mascot-copy .primary{display:inline-block;max-width:100%;padding:6px 12px;font-size:13px}
+.mascot-404{text-align:center;margin-top:24px;padding:24px 12px;background:rgba(255,255,255,.94)}
+.mascot-404 h1{color:#214b91;margin:8px 0 4px;font-size:24px}
+.mascot-pair{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.mascot-pair img{height:104px;width:auto;object-fit:contain}
+.mascot-speech{color:#536b8b;font-size:14px}
+.mascot-menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:14px 0}
+.mascot-menu-grid a{padding:12px;border:1px solid #a1afc4;border-radius:8px;background:#fff;color:#214b91}
+.mascot-menu-grid small{display:block;font-size:12px;color:#536b8b}
+.mascot-cover-badge{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#214b91;line-height:1.2;float:right;margin:0 0 4px 8px}
+.mascot-cover-badge img{height:58px;width:auto;display:block}
+:root[data-site-design=magazine] .post-cover.mascot-feature{display:flex;align-items:center;justify-content:center;flex-direction:row;gap:8px;min-height:104px;background:#214b91;padding:6px 8px;overflow:hidden}
+.post-cover.mascot-feature::after{display:none}
+.mascot-feature .mascot-pair img{height:84px}
+.mascot-feature .mascot-feature-label{color:#fff;font-weight:850;font-size:12px;line-height:1.4;min-width:0}
+@media(max-width:640px){.mascot-empty{min-height:120px;gap:10px;padding:12px 8px}.mascot-character{height:92px}.mascot-copy strong{font-size:14px}.mascot-copy p{font-size:12px}.mascot-cover-badge img{height:46px}.mascot-cover-badge{font-size:10px;margin-left:5px}.mascot-404 h1{font-size:20px}}

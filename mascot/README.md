@@ -1,0 +1,2 @@
+# v1.29.0 Phase 2 placement trial
+Pinned production v1.28.0; isolated from production and prior design preview. Images are low-resolution transparent test crops from the accepted twin illustration (AB3937DC-E45B-4411-BFFF-9A494C23BE84.webp), not final assets. No new illustration, no production data writes. Default catalog untouched; Medi empty states; first article A small guide / B twins / C unchanged; 404 and simulated error. Menu: mascot/preview.html. Character pose and copy are provisional. Do not merge to production without approval.

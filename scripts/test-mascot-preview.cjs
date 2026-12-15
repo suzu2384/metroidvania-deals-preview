@@ -1,0 +1,65 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),http=require('node:http'),{spawn,spawnSync}=require('node:child_process'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../_site');
+const browser=['google-chrome','chromium','chromium-browser'].find(x=>spawnSync('which',[x]).status===0);
+if(!browser)throw Error('Chrome required');
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
+const server=http.createServer((req,res)=>{
+  let p=new URL(req.url,'http://localhost').pathname.replace(/^\/metroidvania-deals-preview\//,'');
+  const f=path.resolve(root,p+(p.endsWith('/')||p===''?'index.html':''));
+  if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404).end();return;}
+  res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);
+});
+const delay=ms=>new Promise(r=>setTimeout(r,ms));let chrome,profile,socket;
+async function main(){
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  let page;
+  for(let i=0;i<3&&!page;i++){
+    profile=fs.mkdtempSync(path.join(os.tmpdir(),'meva-preview-'));
+    chrome=spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+    for(let j=0;j<150&&!page;j++){
+      try{const port=fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];page=(await(await fetch('http://127.0.0.1:'+port+'/json/list')).json()).find(p=>p.type==='page');}catch{}
+      if(!page)await delay(100);
+    }
+    if(!page){chrome.kill();await delay(200);fs.rmSync(profile,{recursive:true,force:true});}
+  }
+  assert.ok(page,'Chrome startup');
+  socket=new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((r,j)=>{socket.addEventListener('open',r,{once:true});socket.addEventListener('error',j,{once:true});});
+  let seq=0;const pending=new Map();
+  socket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const [r,j]=pending.get(m.id);pending.delete(m.id);m.error?j(Error(m.error.message)):r(m.result);}});
+  const call=(method,params={})=>new Promise((r,j)=>{const id=++seq;pending.set(id,[r,j]);socket.send(JSON.stringify({id,method,params}));});
+  const ev=async expression=>{const v=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(v.exceptionDetails)throw Error(v.exceptionDetails.exception?.description||v.exceptionDetails.text);return v.result.value;};
+  const wait=async expression=>{for(let i=0;i<120;i++){if(await ev(expression))return;await delay(100);}throw Error('Timeout '+expression);};
+  await call('Network.enable');await call('Network.setBlockedURLs',{urls:['https://*']});await call('Page.enable');
+  const url='http://127.0.0.1:'+server.address().port+'/metroidvania-deals-preview/';
+  const m=url+'mascot/';
+  for(const [width,height,cols] of [[1280,900,4],[375,667,1],[320,568,1]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+    await call('Page.navigate',{url:m+'#games'});
+    await wait('document.querySelectorAll(".game-card:not(.skeleton-card)").length>10');
+    assert.equal(await ev('document.querySelectorAll("#app .mascot-character").length'),0);
+    assert.equal(await ev('getComputedStyle(document.querySelector(".game-grid")).gridTemplateColumns.split(" ").length'),cols);
+    assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector(".game-card").getBoundingClientRect().bottom<=innerHeight'));
+    await ev('location.hash="#games?q=MEVA_PREVIEW_NO_MATCH_20261215"');
+    await wait('document.querySelector(".mascot-empty img")?.naturalWidth>0');
+    assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1'));
+    await ev('document.querySelector(".mascot-empty button").click()');
+    await wait('document.querySelectorAll(".game-card:not(.skeleton-card)").length>10');
+    await ev('location.hash="#games?favoriteOnly=1"');
+    await wait('document.querySelector(".mascot-empty img")?.naturalWidth>0');
+    await ev('location.hash="#blog"');
+    await wait('document.querySelector(".mascot-cover-badge img")?.naturalWidth>0');
+    assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1'));
+    await call('Page.navigate',{url:m+'?cover=feature#blog'});
+    await wait('document.querySelector(".mascot-feature img")?.naturalWidth>0');
+    assert.ok(await ev('document.querySelectorAll(".mascot-feature").length===1 && document.documentElement.scrollWidth<=innerWidth+1'));
+    await call('Page.navigate',{url:m+'404.html'});
+    await wait('document.querySelectorAll(".mascot-404 img").length===2 && [...document.querySelectorAll(".mascot-404 img")].every(x=>x.naturalWidth>0)');
+    assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1'));
+  }
+  console.log('Mascot placement checks passed: 1280/375/320, normal catalog, empty and reset, favorite, two blog variants, 404');
+}
+
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{socket?.close();chrome?.kill();server.close();await delay(250);try{if(profile)fs.rmSync(profile,{recursive:true,force:true});}catch{}});
+setTimeout(()=>{if(server.listening){chrome?.kill();process.exit(1)}},240000).unref();

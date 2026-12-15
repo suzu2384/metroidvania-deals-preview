@@ -47,6 +47,25 @@ jobs:
           node --check _site/assets/preview.js
           node --check _site/assets/app.js
           node scripts/test-preview.cjs
+      - uses: actions/checkout@v4
+        with:
+          repository: suzu2384/metroidvania-deals
+          ref: 879b0d86c7b601f4bf61e0bece3a799c03202fcc
+          path: mascot-production
+          persist-credentials: false
+      - name: Prepare v1.28.0 mascot preview snapshot
+        working-directory: mascot-production
+        run: |
+          python3 scripts/generate-site-data.py
+          python3 scripts/validate-data.py
+          python3 scripts/generate-seo.py
+          python3 scripts/generate-seo.py --validate
+      - name: Build and test mascot placement preview
+        run: |
+          python3 scripts/build-mascot-preview.py
+          node --check _site/mascot/assets/mascot-preview.js
+          node --check _site/mascot/assets/app.js
+          node scripts/test-mascot-preview.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
