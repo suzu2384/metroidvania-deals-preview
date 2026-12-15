@@ -82,3 +82,13 @@
  :root[data-mascot-watermark]:not([data-mascot-watermark=off]) .posts>.post-card>.post-body::before{opacity:calc(var(--meva-wm-opacity)*.65);width:min(38%,118px)}
  :root[data-mascot-mobile=off] .posts>.post-card>.post-body::before{content:none!important}
 }
+
+/* User-supplied search illustrations only. Keep the complete artwork visible on phones. */
+:root[data-mascot-layout] .mascot-search-zero .mascot-character{
+ height:144px;width:108px;max-width:108px;object-fit:contain;object-position:center;border-radius:0;mix-blend-mode:multiply;
+}
+:root[data-mascot-layout] .mascot-search-zero{align-items:center}
+@media(max-width:640px){
+ :root[data-mascot-layout] .mascot-search-zero .mascot-character{height:112px;width:84px;max-width:84px}
+}
+:root[data-mascot-layout=compact] .mascot-search-zero .mascot-character{height:80px;width:60px;max-width:60px}

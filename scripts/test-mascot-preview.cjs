@@ -43,9 +43,9 @@ async function main(){
     assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1 && document.querySelector(".game-card").getBoundingClientRect().bottom<=innerHeight'));
     await ev('location.hash="#games?q=MEVA_PREVIEW_NO_MATCH_20261215"');
     await wait('document.querySelector(".mascot-empty img")?.naturalWidth>0');
-    assert.ok(await ev('document.querySelector(".mascot-empty img").src.endsWith("medi-search.webp")'));
+    assert.ok(await ev('/(?:vaal|medi)-zero\\.webp$/.test(document.querySelector(".mascot-empty img").src)'));
     assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1'));
-    assert.equal(await ev('Math.round(document.querySelector(".mascot-character").getBoundingClientRect().height)'),width<=640?56:118);
+    assert.equal(await ev('Math.round(document.querySelector(".mascot-character").getBoundingClientRect().height)'),width<=640?112:144);
     await ev('document.querySelector(".mascot-empty button").click()');
     await wait('document.querySelectorAll(".game-card:not(.skeleton-card)").length>10');
     await ev('location.hash="#games?favoriteOnly=1"');
@@ -61,7 +61,13 @@ async function main(){
     assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1'));
     await call('Page.navigate',{url:m+'?layout=compact#games?q=MEVA_PREVIEW_NO_MATCH_20261215'});
     await wait('document.querySelector(".mascot-empty img")?.naturalWidth>0');
-    assert.ok(await ev('document.querySelector(".mascot-character").getBoundingClientRect().height<=56'));
+    assert.ok(await ev('document.querySelector(".mascot-character").getBoundingClientRect().height===80'));
+    for(const name of ['vaal','medi']){
+      await call('Page.navigate',{url:m+'?mascot='+name+'#games?q=MEVA_PREVIEW_NO_MATCH_20261215'});
+      await wait('document.querySelector(".mascot-search-zero img")?.naturalWidth>0');
+      assert.ok(await ev('document.querySelector(".mascot-search-zero img").src.endsWith("'+name+'-zero.webp")'));
+      assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1 && getComputedStyle(document.querySelector(".mascot-search-zero img")).objectFit==="contain"'));
+    }
     await call('Page.navigate',{url:m+'?layout=off#blog'});
     await wait('document.querySelector(".posts>.post-card")');
     assert.equal(await ev('document.querySelectorAll(".mascot-cover-badge").length'),0);

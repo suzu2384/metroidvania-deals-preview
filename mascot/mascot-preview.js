@@ -13,6 +13,7 @@
    document.documentElement.dataset.mascotMobile=params.get('mobile')==='off'?'off':'auto';
  }
  if(layout==='off')return;
+ const zeroPose=()=>{const force=params.get('mascot');return (force==='vaal'||force==='medi'?force:(Math.random()<0.5?'vaal':'medi'))+'-zero';};
  const pic=(name,cls='mascot-character')=>{const i=document.createElement('img');i.className=cls;i.src='./assets/'+name+'.webp';i.alt=name.startsWith('vaal')?'ヴァール':'メディ';i.decoding='async';return i;};
  function decorate(){
    for(const el of host.querySelectorAll('.empty:not(.mascot-empty)')){
@@ -23,7 +24,7 @@
        const sale=document.querySelector('#g-sale')?.checked;
        if(fav&&!query){pose='medi-guide';title='お気に入りの条件に一致するゲームがありません。';copy='気になる作品は、星マークでお気に入りに登録できます。';}
        else if(sale&&!query){title='条件に一致するセールがありません。';copy='絞り込みを緩めて、ほかの作品も探してみましょう。';}
-       else{title='条件に一致するゲームがありません。';copy='あら、見つからなかったみたい。条件を変えて探してみましょう。';}
+       else{pose=zeroPose();title='条件に一致するゲームがありません。';copy='検索キーワードや絞り込み条件を変更して、もう一度お試しください。';}
        action='絞り込みをリセット';handler=()=>document.querySelector('#g-reset')?.click();
      }else if(s==='条件に一致する記事がありません。'){
        title=s;copy='検索条件を変えて、もう一度探してみましょう。';action='絞り込みをリセット';handler=()=>document.querySelector('#b-reset')?.click();
@@ -38,7 +39,7 @@
      const h=document.createElement('strong');h.textContent=title;
      const p=document.createElement('p');p.textContent=copy;
      const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=action;button.onclick=handler;
-     wrap.append(h,p,button);el.replaceChildren(pic(pose),wrap);
+     wrap.append(h,p,button);el.replaceChildren(pic(pose),wrap);if(pose.endsWith('-zero'))el.classList.add('mascot-search-zero');
    }
    const article=host.querySelector('article.detail:not(.game-detail)');
    if(article&&article.querySelector('time')&&!article.querySelector('.mascot-tip')&&params.get('tip')!=='off'){
