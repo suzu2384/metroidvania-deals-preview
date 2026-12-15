@@ -1,2 +1,2 @@
-# v1.29.0 Phase 2 placement trial
-Pinned production v1.28.0; isolated from production and prior design preview. Images are low-resolution transparent test crops from the accepted twin illustration (AB3937DC-E45B-4411-BFFF-9A494C23BE84.webp), not final assets. No new illustration, no production data writes. Default catalog untouched; Medi empty states; first article A small guide / B twins / C unchanged; 404 and simulated error. Menu: mascot/preview.html. Character pose and copy are provisional. Do not merge to production without approval.
+# Phase 2 responsive trial
+Preview only. The three new low-resolution transparent crops are from the generated mockups: Medi search (chin on hand), Medi favorites (book and gesture), Vaal blog portrait. Current production layout stays intact. Desktop medium bust, phone small crop. Comparison links: compact, off, large. 404 uses existing twin assets. No production changes.

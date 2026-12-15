@@ -3,15 +3,18 @@
  const params=new URLSearchParams(location.search);
  document.documentElement.dataset.mascotSize=params.get('size')==='small'?'small':'normal';
  const host=document.querySelector('#app');
- const pic=(name,cls='mascot-character')=>{const i=document.createElement('img');i.className=cls;i.src='./assets/'+name+'.webp';i.alt=name==='vaal'?'ヴァール':'メディ';i.decoding='async';return i;};
+ const layout=['compact','off','large'].includes(params.get('layout'))?params.get('layout'):'auto';
+ document.documentElement.dataset.mascotLayout=layout;
+ if(layout==='off')return;
+ const pic=(name,cls='mascot-character')=>{const i=document.createElement('img');i.className=cls;i.src='./assets/'+name+'.webp';i.alt=name.startsWith('vaal')?'ヴァール':'メディ';i.decoding='async';return i;};
  function decorate(){
    for(const el of host.querySelectorAll('.empty:not(.mascot-empty)')){
      const s=el.textContent.trim();
-     let title,copy,action,handler;
+     let title,copy,action,handler,pose='medi-search';
      if(s==='条件に一致するゲームがありません。'){
        const fav=document.querySelector('#g-favoriteOnly')?.checked,query=document.querySelector('#g-q')?.value.trim();
        const sale=document.querySelector('#g-sale')?.checked;
-       if(fav&&!query){title='お気に入りの条件に一致するゲームがありません。';copy='気になる作品は、星マークでお気に入りに登録できます。';}
+       if(fav&&!query){pose='medi-guide';title='お気に入りの条件に一致するゲームがありません。';copy='気になる作品は、星マークでお気に入りに登録できます。';}
        else if(sale&&!query){title='条件に一致するセールがありません。';copy='絞り込みを緩めて、ほかの作品も探してみましょう。';}
        else{title='条件に一致するゲームがありません。';copy='あら、見つからなかったみたい。条件を変えて探してみましょう。';}
        action='絞り込みをリセット';handler=()=>document.querySelector('#g-reset')?.click();
@@ -21,14 +24,20 @@
        // Preserve the actual original error message and original retry controls.
        el.classList.add('mascot-empty');
        const wrap=document.createElement('div');wrap.className='mascot-copy';while(el.firstChild)wrap.append(el.firstChild);
-       el.append(pic('medi'),wrap);continue;
+       el.append(pic('medi-search'),wrap);continue;
      }else continue;
      el.classList.add('mascot-empty');
      const wrap=document.createElement('div');wrap.className='mascot-copy';
      const h=document.createElement('strong');h.textContent=title;
      const p=document.createElement('p');p.textContent=copy;
      const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=action;button.onclick=handler;
-     wrap.append(h,p,button);el.replaceChildren(pic('medi'),wrap);
+     wrap.append(h,p,button);el.replaceChildren(pic(pose),wrap);
+   }
+   const article=host.querySelector('article.detail:not(.game-detail)');
+   if(article&&article.querySelector('time')&&!article.querySelector('.mascot-tip')&&params.get('tip')!=='off'){
+     const tip=document.createElement('aside');tip.className='mascot-tip';
+     const copy=document.createElement('div');const b=document.createElement('b');b.textContent='メディのメモ';const p=document.createElement('p');p.textContent='価格は確認時点の情報です。購入前に公式ストアも確認しましょう。';copy.append(b,p);tip.append(pic('medi-guide',''),copy);
+     const heading=article.querySelector('h1');if(heading)heading.insertAdjacentElement('afterend',tip);
    }
    if(params.get('cover')==='off')return;
    const first=host.querySelector('.posts>.post-card:first-child');
@@ -42,7 +51,7 @@
    }else{
       const body=first.querySelector('.post-body');if(!body)return;
       const badge=document.createElement('span');badge.className='mascot-cover-badge';
-      badge.append(pic('vaal',''));body.prepend(badge);
+      badge.append(pic('vaal-pick',''));body.prepend(badge);
    }
  }
  new MutationObserver(decorate).observe(host,{childList:true,subtree:true});decorate();

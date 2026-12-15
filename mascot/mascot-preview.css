@@ -22,3 +22,29 @@
 .mascot-feature .mascot-pair img{height:84px}
 .mascot-feature .mascot-feature-label{color:#fff;font-weight:850;font-size:12px;line-height:1.4;min-width:0}
 @media(max-width:640px){.mascot-empty{min-height:120px;gap:10px;padding:12px 8px}.mascot-character{height:92px}.mascot-copy strong{font-size:14px}.mascot-copy p{font-size:12px}.mascot-cover-badge img{height:46px}.mascot-cover-badge{font-size:10px;margin-left:5px}.mascot-404 h1{font-size:20px}}
+
+/* Responsive placement trial; use current layout without adding nav or sidebar. */
+:root[data-mascot-layout] .mascot-empty{gap:24px;padding:14px 18px;min-height:136px}
+:root[data-mascot-layout] .mascot-character{height:118px;max-width:145px;object-fit:contain}
+:root[data-mascot-layout] .mascot-cover-badge img{height:74px;width:auto}
+.mascot-tip{display:flex;align-items:center;gap:10px;margin:12px 0;padding:8px 12px;border:1px solid #d6deef;border-left:3px solid #f0c84b;background:#f5f7fc;border-radius:8px;color:#214b91}
+.mascot-tip img{height:58px;width:auto;flex:none;object-fit:contain}
+.mascot-tip p{font-size:13px;margin:2px 0;color:#364b63;line-height:1.5}
+:root[data-mascot-layout=compact] .mascot-character,:root[data-mascot-size=small] .mascot-character{height:52px;max-width:58px}
+:root[data-mascot-layout=compact] .mascot-empty{min-height:0;gap:10px;padding:10px}
+:root[data-mascot-layout=compact] .mascot-cover-badge img{height:34px}
+:root[data-mascot-layout=compact] .mascot-tip img{height:36px}
+:root[data-mascot-layout=large] .mascot-character{height:156px;max-width:168px}
+:root[data-mascot-layout=large] .mascot-cover-badge img{height:112px}
+@media(max-width:640px){
+ :root[data-mascot-layout] .mascot-empty{min-height:0;gap:10px;padding:10px 8px;align-items:flex-start}
+ :root[data-mascot-layout] .mascot-character{height:56px;width:54px;object-fit:cover;object-position:top;border-radius:9px}
+ :root[data-mascot-layout=large] .mascot-character{height:100px;width:94px;object-fit:contain}
+ :root[data-mascot-layout] .mascot-cover-badge img{height:36px}
+ :root[data-mascot-layout=large] .mascot-cover-badge img{height:90px}
+ .mascot-tip{padding:6px 8px;gap:8px}.mascot-tip img{height:34px;max-width:36px;object-fit:cover;object-position:top}.mascot-tip p{font-size:12px}
+ .mascot-404 .mascot-pair img{height:76px}
+}
+.mascot-menu h2{margin:18px 0 6px;font-size:17px}
+.mascot-menu .mascot-menu-grid{margin:8px 0}
+.mascot-menu a:focus-visible{outline:3px solid #f0c84b}
