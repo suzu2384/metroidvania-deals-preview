@@ -48,3 +48,37 @@
 .mascot-menu h2{margin:18px 0 6px;font-size:17px}
 .mascot-menu .mascot-menu-grid{margin:8px 0}
 .mascot-menu a:focus-visible{outline:3px solid #f0c84b}
+
+/* Blog watermark experiment: paint only, never take up layout space. */
+:root[data-mascot-watermark]:not([data-mascot-watermark=off]) .posts>.post-card>.post-body{
+ position:relative;isolation:isolate;overflow:hidden;
+ --meva-wm:url('./vaal.webp');--meva-wm-face:url('./vaal-pick.webp');
+ --meva-wm-opacity:.11;--meva-wm-filter:grayscale(1) sepia(1) hue-rotate(174deg) saturate(1.5) contrast(1.25);
+}
+:root[data-mascot-watermark] .posts>.post-card:nth-child(even)>.post-body{
+ --meva-wm:url('./medi.webp');--meva-wm-face:url('./medi-guide.webp');
+}
+:root[data-mascot-watermark]:not([data-mascot-watermark=off]) .posts>.post-card>.post-body::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;right:0;bottom:0;
+ width:min(48%,180px);height:100%;
+ background-image:var(--meva-wm);background-repeat:no-repeat;background-size:contain;background-position:right bottom;
+ opacity:var(--meva-wm-opacity);filter:var(--meva-wm-filter);
+}
+:root[data-mascot-watermark=color] .posts>.post-card>.post-body{--meva-wm-filter:none;--meva-wm-opacity:.13}
+:root[data-mascot-watermark=face] .posts>.post-card>.post-body{--meva-wm-opacity:.10}
+:root[data-mascot-watermark=face] .posts>.post-card>.post-body::before{
+ background-image:var(--meva-wm-face);background-size:cover;background-position:center top;width:min(44%,164px);
+}
+:root[data-mascot-watermark=silhouette] .posts>.post-card>.post-body{--meva-wm-opacity:.10}
+:root[data-mascot-watermark=silhouette] .posts>.post-card>.post-body::before{
+ background:#214b91;filter:none;mask-image:var(--meva-wm);mask-size:contain;mask-repeat:no-repeat;mask-position:right bottom;
+}
+:root[data-mascot-strength=faint] .posts>.post-card>.post-body{--meva-wm-opacity:.06!important}
+:root[data-mascot-strength=strong] .posts>.post-card>.post-body{--meva-wm-opacity:.18!important}
+:root[data-mascot-scope=first] .posts>.post-card:not(:first-child)>.post-body::before,
+:root[data-mascot-scope=alternate] .posts>.post-card:nth-child(even)>.post-body::before{content:none!important}
+:root[data-mascot-scope=alternate] .posts>.post-card:nth-child(4n+3)>.post-body{--meva-wm:url('./medi.webp');--meva-wm-face:url('./medi-guide.webp')}
+@media(max-width:640px){
+ :root[data-mascot-watermark]:not([data-mascot-watermark=off]) .posts>.post-card>.post-body::before{opacity:calc(var(--meva-wm-opacity)*.65);width:min(38%,118px)}
+ :root[data-mascot-mobile=off] .posts>.post-card>.post-body::before{content:none!important}
+}

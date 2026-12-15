@@ -68,6 +68,27 @@ async function main(){
     await call('Page.navigate',{url:m+'?cover=feature#blog'});
     await wait('document.querySelector(".mascot-feature img")?.naturalWidth>0');
     assert.ok(await ev('document.querySelectorAll(".mascot-feature").length===1 && document.documentElement.scrollWidth<=innerWidth+1'));
+    // Watermarks must not change card, image or text geometry.
+    await call('Page.navigate',{url:m+'?watermark=off#blog'});
+    await wait('document.querySelectorAll(".posts>.post-card>.post-body").length>2');
+    const geometry='JSON.stringify([...document.querySelectorAll(".posts>.post-card,.posts>.post-card .post-cover,.posts>.post-card .post-body,.posts>.post-card h3,.posts>.post-card .post-body p")].map(x=>{const b=x.getBoundingClientRect();return [b.x,b.y,b.width,b.height]}))';
+    const baseline=await ev(geometry);
+    for(const mode of ['mono','color','face','silhouette']){
+      await call('Page.navigate',{url:m+'?watermark='+mode+'#blog'});
+      await wait('document.querySelectorAll(".posts>.post-card>.post-body").length>2');
+      assert.equal(await ev(geometry),baseline,mode+' geometry');
+      assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1 && !document.querySelector(".mascot-cover-badge")'));
+      const style=await ev('(()=>{const s=getComputedStyle(document.querySelector(".posts>.post-card>.post-body"),"::before");return {opacity:Number(s.opacity),content:s.content,pointer:s.pointerEvents,position:s.position,background:s.backgroundImage,mask:s.maskImage}})()');
+      assert.ok(style.content!=='none'&&style.pointer==='none'&&style.position==='absolute'&&style.opacity>0&&style.opacity<=(width<=640?.09:.14),JSON.stringify(style));
+      assert.ok((mode==='silhouette'?style.mask:style.background).includes('.webp'));
+      assert.ok(await ev('Promise.all(["vaal","medi","vaal-pick","medi-guide"].map(n=>{const i=new Image();i.src="./assets/"+n+".webp";return i.decode()})).then(()=>true)'));
+    }
+    await call('Page.navigate',{url:m+'?watermark=mono&scope=alternate#blog'});
+    await wait('document.querySelectorAll(".posts>.post-card>.post-body").length>2');
+    assert.equal(await ev('getComputedStyle(document.querySelector(".posts>.post-card:nth-child(2)>.post-body"),"::before").content'),'none');
+    await call('Page.navigate',{url:m+'?watermark=mono&mobile=off#blog'});
+    await wait('document.querySelectorAll(".posts>.post-card>.post-body").length>2');
+    assert.equal(await ev('getComputedStyle(document.querySelector(".posts>.post-card>.post-body"),"::before").content==="none"'),width<=640);
     await call('Page.navigate',{url:m+'404.html'});
     await wait('document.querySelectorAll(".mascot-404 img").length===2 && [...document.querySelectorAll(".mascot-404 img")].every(x=>x.naturalWidth>0)');
     assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth+1'));

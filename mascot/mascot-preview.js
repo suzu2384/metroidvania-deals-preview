@@ -5,6 +5,13 @@
  const host=document.querySelector('#app');
  const layout=['compact','off','large'].includes(params.get('layout'))?params.get('layout'):'auto';
  document.documentElement.dataset.mascotLayout=layout;
+ const watermark=['mono','color','face','silhouette','off'].includes(params.get('watermark'))?params.get('watermark'):'';
+ if(watermark){
+   document.documentElement.dataset.mascotWatermark=watermark;
+   document.documentElement.dataset.mascotScope=['first','alternate','all'].includes(params.get('scope'))?params.get('scope'):'all';
+   document.documentElement.dataset.mascotStrength=['faint','normal','strong'].includes(params.get('strength'))?params.get('strength'):'normal';
+   document.documentElement.dataset.mascotMobile=params.get('mobile')==='off'?'off':'auto';
+ }
  if(layout==='off')return;
  const pic=(name,cls='mascot-character')=>{const i=document.createElement('img');i.className=cls;i.src='./assets/'+name+'.webp';i.alt=name.startsWith('vaal')?'ヴァール':'メディ';i.decoding='async';return i;};
  function decorate(){
@@ -39,7 +46,7 @@
      const copy=document.createElement('div');const b=document.createElement('b');b.textContent='メディのメモ';const p=document.createElement('p');p.textContent='価格は確認時点の情報です。購入前に公式ストアも確認しましょう。';copy.append(b,p);tip.append(pic('medi-guide',''),copy);
      const heading=article.querySelector('h1');if(heading)heading.insertAdjacentElement('afterend',tip);
    }
-   if(params.get('cover')==='off')return;
+   if(watermark||params.get('cover')==='off')return;
    const first=host.querySelector('.posts>.post-card:first-child');
    if(!first||first.dataset.mascotDecorated)return;
    first.dataset.mascotDecorated='1';
