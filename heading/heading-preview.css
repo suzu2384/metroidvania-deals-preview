@@ -45,3 +45,47 @@
   /* The space above the title here is empty, so let the head peek above the bar. */
   :root[data-heading-placement=title] #app>.section-head>.heading-mascot{--mascot-size:76px}
 }
+
+
+/* Corner trial: the bar begins behind the mascot, instead of enclosing it. */
+:root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head:has(>.heading-mascot){
+  --corner-inset:50px;
+  position:relative;
+  isolation:isolate;
+  background:transparent;
+  border-bottom-color:transparent;
+}
+:root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head:has(>.heading-mascot)::before{
+  content:"";
+  position:absolute;
+  inset:0 0 -3px var(--corner-inset);
+  border-radius:var(--round) var(--round) 0 0;
+  background:var(--print);
+  border-bottom:3px solid var(--spot);
+  z-index:-1;
+  pointer-events:none;
+}
+:root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head>.heading-mascot{
+  order:-1;
+  --mascot-size:56px;
+  background-image:url("./heading-corner.webp");
+  position:relative;
+  margin-bottom:-5px;
+}
+/* The right glove lies at about three quarters of the image width. */
+:root[data-site-design=magazine][data-heading-placement=corner][data-site-page=blog] #app>.section-head:has(>.heading-mascot){--corner-inset:46px}
+@media(min-width:1024px){
+  :root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head:has(>.heading-mascot){--corner-inset:59px}
+  :root[data-site-design=magazine][data-heading-placement=corner][data-site-page=blog] #app>.section-head:has(>.heading-mascot){--corner-inset:54px}
+  :root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head>.heading-mascot{--mascot-size:66px}
+}
+@media(max-width:640px){
+  :root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head:has(>.heading-mascot){--corner-inset:46px}
+  :root[data-site-design=magazine][data-heading-placement=corner][data-site-page=blog] #app>.section-head:has(>.heading-mascot){--corner-inset:42px}
+  :root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head>.heading-mascot{--mascot-size:52px}
+}
+@media(max-width:359px){
+  :root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head:has(>.heading-mascot){--corner-inset:34px}
+  :root[data-site-design=magazine][data-heading-placement=corner][data-site-page=blog] #app>.section-head:has(>.heading-mascot){--corner-inset:31px}
+  :root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head>.heading-mascot{--mascot-size:40px}
+}

@@ -15,6 +15,9 @@ for f in src.glob("feed*.xml"):
 asset=root/"heading"/"heading-mascots.webp"
 assert hashlib.sha256(asset.read_bytes()).hexdigest()=="8f6d39578a64c206bc847dfaf7e5b3f80aa901bd77304b123b726237b2aa6e4a"
 shutil.copy2(asset,out/"assets"/asset.name)
+corner=root/"heading"/"heading-corner.webp"
+assert hashlib.sha256(corner.read_bytes()).hexdigest()=="a5d842b79f367d4ee552c057e04cd8f9dceaf248db0ad363d2c3aa2b9d7abc0e"
+shutil.copy2(corner,out/"assets"/corner.name)
 shutil.copy2(root/"heading"/"heading-preview.css",out/"assets"/"heading-preview.css")
 def isolate(s):
     return s.replace("meva-library","meva-heading-preview-library").replace("meva-theme","meva-heading-preview-theme")
@@ -36,9 +39,10 @@ for title,name in (("ゲーム一覧","vaal"),("ブログ・新着記事","medi"
 app.write_text(code,encoding="utf-8")
 version=os.environ.get("GITHUB_SHA","local")[:12]
 html=sanitize((src/"index.html").read_text())
-html=html.replace("</head>",f'<link rel="stylesheet" href="./assets/heading-preview.css?v={version}"><script>const headingPlacement=new URLSearchParams(location.search).get("heading");document.documentElement.dataset.headingPlacement=["leading","title"].includes(headingPlacement)?headingPlacement:"count";</script></head>',1)
+html=html.replace("</head>",f'<link rel="stylesheet" href="./assets/heading-preview.css?v={version}"><script>const headingPlacement=new URLSearchParams(location.search).get("heading");document.documentElement.dataset.headingPlacement=["leading","title","corner"].includes(headingPlacement)?headingPlacement:"count";</script></head>',1)
 # Separate cache key for preview-only app script.
 html=html.replace("assets/app.js?v=1.29.1",f"assets/app.js?v=heading-{version}")
 html=html.replace("</footer>",'<p class="footer-notice">見出し配置の確認用プレビュー（本番環境とは別）</p></footer>',1)
 (out/"index.html").write_text(html,encoding="utf-8")
 (out/"build.json").write_text(json.dumps({"previewCommit":os.environ.get("GITHUB_SHA","local"),"productionCommit":"b33570525117fbd94bf5a7b1a907d79cadeab538","version":"1.29.1","trial":"heading-only"}),encoding="utf-8")
+

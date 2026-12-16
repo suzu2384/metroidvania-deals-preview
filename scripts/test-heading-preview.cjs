@@ -36,7 +36,7 @@ async function main(){
   const m=url+'mascot-heading/';
   for(const [width,height] of [[1920,1080],[1280,900],[768,900],[640,900],[375,667],[320,568]]){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
-    for(const mode of ['count','leading','title']) for(const [page,character,card] of [['games','vaal','.game-card:not(.skeleton-card)'],['blog','medi','.post-card']]){
+    for(const mode of ['count','leading','title','corner']) for(const [page,character,card] of [['games','vaal','.game-card:not(.skeleton-card)'],['blog','medi','.post-card']]){
       await call('Page.navigate',{url:m+'?heading='+mode+'#'+page});
       await wait('document.documentElement?.dataset.headingPlacement==="'+mode+'" && document.documentElement?.dataset.sitePage==="'+page+'" && document.querySelector(".heading-mascot-'+character+'") && document.querySelector('+JSON.stringify(card)+')');
       const result=await ev(`(()=>{const head=document.querySelector('#app>.section-head'), h=head.querySelector('h1'), art=head.querySelector('.heading-mascot'), count=head.querySelector('.compact-counts,#post-count'), rect=x=>x.getBoundingClientRect(), b=rect(head), a=rect(art), c=rect(count), t=rect(h), s=getComputedStyle(art);return {height:b.height,artWidth:a.width,artHeight:a.height,headerTop:document.querySelector('.site-header').getBoundingClientRect().bottom,artTop:a.top,artBottom:a.bottom,barBottom:b.bottom,titleLeft:t.left,titleRight:t.right,artLeft:a.left,artRight:a.right,countLeft:c.left,countRight:c.right,barRight:b.right,artCount:document.querySelectorAll('.heading-mascot').length,titleFits:h.scrollWidth<=h.clientWidth+1,overflow:document.documentElement.scrollWidth>innerWidth+1,position:s.backgroundPosition,image:s.backgroundImage,headerCollision:[...document.querySelectorAll('.site-header .brand,.site-header nav')].some(x=>{const r=rect(x);return a.left<r.right&&a.right>r.left&&a.top<r.bottom&&a.bottom>r.top})}})()`);
@@ -44,12 +44,14 @@ async function main(){
       assert.equal(result.height,width<=640?54:50);
       assert.ok(result.artWidth>=32 && Math.abs(result.artHeight-result.artWidth)<1 && result.artCount===1);
       assert.ok(result.titleFits && !result.overflow && result.countRight<=result.barRight+1 && result.artBottom<=result.barBottom+1 && !result.headerCollision,JSON.stringify(result));
-      if(mode==='leading')assert.ok(result.artRight<=result.titleLeft+1 && result.titleRight<=result.countLeft+1 && result.titleLeft-result.artRight<=12,JSON.stringify(result));
+      if(mode==='leading'||mode==='corner')assert.ok(result.artRight<=result.titleLeft+1 && result.titleRight<=result.countLeft+1 && result.titleLeft-result.artRight<=12,JSON.stringify(result));
       else assert.ok(result.titleRight<=result.artLeft+1 && result.artRight<=result.countLeft+1 && (mode!=='title'||result.artLeft-result.titleRight<=12),JSON.stringify(result));
       if(mode==='title'&&width>=1024)assert.equal(result.artWidth,76);
+      else if(mode==='corner'&&width>=1024)assert.equal(result.artWidth,66);
       else assert.ok(result.artTop>=result.headerTop-2,JSON.stringify(result));
-      assert.ok(result.image.includes('heading-mascots.webp') && result.position.startsWith(page==='games'?'0%':'100%'));
-      assert.ok(await ev('(()=>{const i=new Image();i.src="./assets/heading-mascots.webp";return i.decode().then(()=>i.naturalWidth===1200&&i.naturalHeight===600)})()'));
+      assert.ok(result.image.includes(mode==='corner'?'heading-corner.webp':'heading-mascots.webp') && result.position.startsWith(page==='games'?'0%':'100%'));
+      assert.ok(await ev('(()=>{const i=new Image();i.src="./assets/'+(mode==="corner"?"heading-corner.webp":"heading-mascots.webp")+'";return i.decode().then(()=>i.naturalWidth===1200&&i.naturalHeight===600)})()'));
+      if(mode==='corner')assert.ok(await ev(`(()=>{const h=document.querySelector('#app>.section-head'),a=h.querySelector('.heading-mascot').getBoundingClientRect(),r=h.getBoundingClientRect(),p=getComputedStyle(h,'::before'),x=r.left+parseFloat(p.left);return getComputedStyle(h).backgroundColor==='rgba(0, 0, 0, 0)'&&p.backgroundColor!=='rgba(0, 0, 0, 0)'&&x>a.left&&x<a.right})()`),'Corner should cross the left edge of the bar');
       const geo=`JSON.stringify(['#app>.section-head','.filters',${JSON.stringify(card)}].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height]}))`;
       const before=await ev(geo);
       await ev('document.querySelector(".heading-mascot").style.display="none"');
@@ -58,8 +60,9 @@ async function main(){
       assert.ok(await ev('!document.querySelector(".mascot-cover-badge,.mascot-tip")'));
     }
   }
-  console.log('All three header placements passed on both pages at all six widths');
+  console.log('All four header placements passed on both pages at all six widths');
 }
 
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{socket?.close();chrome?.kill();server.close();await delay(250);try{if(profile)fs.rmSync(profile,{recursive:true,force:true});}catch{}});
 setTimeout(()=>{if(server.listening){chrome?.kill();process.exit(1)}},240000).unref();
+
