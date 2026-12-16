@@ -38,7 +38,7 @@ async function main(){
     await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
     for(const [page,character,card] of [['games','vaal','.game-card:not(.skeleton-card)'],['blog','medi','.post-card']]){
       await call('Page.navigate',{url:m+'#'+page});
-      await wait('document.documentElement.dataset.sitePage==="'+page+'" && document.querySelector(".heading-mascot-'+character+'") && document.querySelector('+JSON.stringify(card)+')');
+      await wait('document.documentElement?.dataset.sitePage==="'+page+'" && document.querySelector(".heading-mascot-'+character+'") && document.querySelector('+JSON.stringify(card)+')');
       const result=await ev(`(()=>{const head=document.querySelector('#app>.section-head'), h=head.querySelector('h1'), art=head.querySelector('.heading-mascot'), count=head.querySelector('.compact-counts,#post-count'), rect=x=>x.getBoundingClientRect(), b=rect(head), a=rect(art), c=rect(count), t=rect(h), s=getComputedStyle(art);return {height:b.height,artWidth:a.width,artHeight:a.height,headerTop:document.querySelector('.site-header').getBoundingClientRect().bottom,artTop:a.top,artBottom:a.bottom,barBottom:b.bottom,titleRight:t.right,artLeft:a.left,artRight:a.right,countLeft:c.left,countRight:c.right,barRight:b.right,artCount:document.querySelectorAll('.heading-mascot').length,titleFits:h.scrollWidth<=h.clientWidth+1,overflow:document.documentElement.scrollWidth>innerWidth+1,position:s.backgroundPosition,image:s.backgroundImage}})()`);
       console.log(width,page,JSON.stringify(result));
       assert.equal(result.height,width<=640?54:50);
