@@ -22,4 +22,6 @@
 }
 @media(max-width:359px){
   :root[data-site-design=magazine] #app>.section-head>.heading-mascot{--mascot-size:40px}
+  :root[data-site-design=magazine] #app>.section-head:has(>.heading-mascot){padding-inline:6px;column-gap:3px}
+  :root[data-site-design=magazine] #app>.section-head:has(>.heading-mascot)>h1::before{font-size:18px}
 }
