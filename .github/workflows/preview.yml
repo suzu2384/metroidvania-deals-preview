@@ -66,6 +66,25 @@ jobs:
           node --check _site/mascot/assets/mascot-preview.js
           node --check _site/mascot/assets/app.js
           node scripts/test-mascot-preview.cjs
+      - uses: actions/checkout@v4
+        with:
+          repository: suzu2384/metroidvania-deals
+          ref: b33570525117fbd94bf5a7b1a907d79cadeab538
+          path: heading-production
+          persist-credentials: false
+      - name: Prepare v1.29.1 heading preview snapshot
+        working-directory: heading-production
+        run: |
+          set -euo pipefail
+          python3 scripts/generate-site-data.py
+          python3 scripts/validate-data.py
+          python3 scripts/generate-seo.py
+          python3 scripts/generate-seo.py --validate
+      - name: Build and test isolated header placement
+        run: |
+          python3 scripts/build-heading-preview.py
+          node --check _site/mascot-heading/assets/app.js
+          node scripts/test-heading-preview.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

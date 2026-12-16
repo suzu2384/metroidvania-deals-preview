@@ -1,0 +1,25 @@
+/* Isolated header trial: original heading/card geometry is unchanged. */
+:root[data-site-design=magazine] #app>.section-head>.heading-mascot{
+  --mascot-size:56px;
+  display:block;
+  flex:0 1 var(--mascot-size);
+  width:var(--mascot-size);
+  min-width:32px;
+  height:auto;
+  aspect-ratio:1;
+  align-self:flex-end;
+  margin-bottom:-5px;
+  background-image:url("./heading-mascots.webp");
+  background-size:200% 100%;
+  background-repeat:no-repeat;
+  pointer-events:none;
+}
+:root[data-site-design=magazine] #app>.section-head:has(>.heading-mascot)>h1{min-width:min-content}
+:root[data-site-design=magazine] .heading-mascot-vaal{background-position:left bottom}
+:root[data-site-design=magazine] .heading-mascot-medi{background-position:right bottom}
+@media(max-width:640px){
+  :root[data-site-design=magazine] #app>.section-head>.heading-mascot{--mascot-size:52px}
+}
+@media(max-width:359px){
+  :root[data-site-design=magazine] #app>.section-head>.heading-mascot{--mascot-size:40px}
+}
