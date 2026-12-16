@@ -18,6 +18,11 @@ shutil.copy2(asset,out/"assets"/asset.name)
 corner=root/"heading"/"heading-corner.webp"
 assert hashlib.sha256(corner.read_bytes()).hexdigest()=="a5d842b79f367d4ee552c057e04cd8f9dceaf248db0ad363d2c3aa2b9d7abc0e"
 shutil.copy2(corner,out/"assets"/corner.name)
+# Pre-filtered sprites: one pixel-exact asset for each CSS size and display density.
+for size in (40,52,56,66):
+    for density in (1,2,3):
+        sprite=root/"heading"/f"heading-corner-{size}-{density}x.webp"
+        shutil.copy2(sprite,out/"assets"/sprite.name)
 shutil.copy2(root/"heading"/"heading-preview.css",out/"assets"/"heading-preview.css")
 def isolate(s):
     return s.replace("meva-library","meva-heading-preview-library").replace("meva-theme","meva-heading-preview-theme")

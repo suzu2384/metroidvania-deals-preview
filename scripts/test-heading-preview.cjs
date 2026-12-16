@@ -34,8 +34,8 @@ async function main(){
   await call('Network.enable');await call('Network.setBlockedURLs',{urls:['https://*']});await call('Page.enable');
   const url='http://127.0.0.1:'+server.address().port+'/metroidvania-deals-preview/';
   const m=url+'mascot-heading/';
-  for(const [width,height] of [[1920,1080],[1280,900],[768,900],[640,900],[375,667],[320,568]]){
-    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+  for(const [width,height,dpr] of [[1920,1080,1],[1280,900,2],[768,900,1],[640,900,2],[375,667,3],[320,568,1]]){
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:dpr,mobile:false});
     for(const mode of ['count','leading','title','corner']) for(const [page,character,card] of [['games','vaal','.game-card:not(.skeleton-card)'],['blog','medi','.post-card']]){
       await call('Page.navigate',{url:m+'?heading='+mode+'#'+page});
       await wait('document.documentElement?.dataset.headingPlacement==="'+mode+'" && document.documentElement?.dataset.sitePage==="'+page+'" && document.querySelector(".heading-mascot-'+character+'") && document.querySelector('+JSON.stringify(card)+')');
@@ -49,8 +49,22 @@ async function main(){
       if(mode==='title'&&width>=1024)assert.equal(result.artWidth,76);
       else if(mode==='corner'&&width>=1024)assert.equal(result.artWidth,66);
       else assert.ok(result.artTop>=result.headerTop-2,JSON.stringify(result));
-      assert.ok(result.image.includes(mode==='corner'?'heading-corner.webp':'heading-mascots.webp') && result.position.startsWith(page==='games'?'0%':'100%'));
-      assert.ok(await ev('(()=>{const i=new Image();i.src="./assets/'+(mode==="corner"?"heading-corner.webp":"heading-mascots.webp")+'";return i.decode().then(()=>i.naturalWidth===1200&&i.naturalHeight===600)})()'));
+      assert.ok(result.position.startsWith(page==='games'?'0%':'100%'));
+      if(mode==='corner'){
+        const size=width>=1024?66:width<=359?40:width<=640?52:56;
+        assert.ok(result.image.includes('image-set('));
+        // The CSS must supply correctly prefiltered WebP sprites for standard and Retina screens.
+        for(const dpr of [1,2,3]){
+          const sprite='heading-corner-'+size+'-'+dpr+'x.webp';
+          const px=size*dpr;
+          assert.ok(result.image.includes(sprite),result.image);
+          assert.ok(await ev('(()=>{const i=new Image();i.src="./assets/'+sprite+'";return i.decode().then(()=>i.naturalWidth==='+2*px+'&&i.naturalHeight==='+px+')})()'));
+        }
+        assert.ok(await ev('(()=>{const a=document.querySelector(".heading-mascot"),r=a.parentElement.getBoundingClientRect();return Math.abs(a.getBoundingClientRect().left-r.left)<=1})()'),'Corner mascot must align with the left edge');
+      }else{
+        assert.ok(result.image.includes('heading-mascots.webp'));
+        assert.ok(await ev('(()=>{const i=new Image();i.src="./assets/heading-mascots.webp";return i.decode().then(()=>i.naturalWidth===1200&&i.naturalHeight===600)})()'));
+      }
       if(mode==='corner')assert.ok(await ev(`(()=>{const h=document.querySelector('#app>.section-head'),a=h.querySelector('.heading-mascot').getBoundingClientRect(),r=h.getBoundingClientRect(),p=getComputedStyle(h,'::before'),x=r.left+parseFloat(p.left);return getComputedStyle(h).backgroundColor==='rgba(0, 0, 0, 0)'&&p.backgroundColor!=='rgba(0, 0, 0, 0)'&&x>a.left&&x<a.right})()`),'Corner should cross the left edge of the bar');
       const geo=`JSON.stringify(['#app>.section-head','.filters',${JSON.stringify(card)}].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height]}))`;
       const before=await ev(geo);
