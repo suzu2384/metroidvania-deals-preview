@@ -36,7 +36,7 @@ for title,name in (("ゲーム一覧","vaal"),("ブログ・新着記事","medi"
 app.write_text(code,encoding="utf-8")
 version=os.environ.get("GITHUB_SHA","local")[:12]
 html=sanitize((src/"index.html").read_text())
-html=html.replace("</head>",f'<link rel="stylesheet" href="./assets/heading-preview.css?v={version}"></head>',1)
+html=html.replace("</head>",f'<link rel="stylesheet" href="./assets/heading-preview.css?v={version}"><script>const headingPlacement=new URLSearchParams(location.search).get("heading");document.documentElement.dataset.headingPlacement=["leading","title"].includes(headingPlacement)?headingPlacement:"count";</script></head>',1)
 # Separate cache key for preview-only app script.
 html=html.replace("assets/app.js?v=1.29.1",f"assets/app.js?v=heading-{version}")
 html=html.replace("</footer>",'<p class="footer-notice">見出し配置の確認用プレビュー（本番環境とは別）</p></footer>',1)

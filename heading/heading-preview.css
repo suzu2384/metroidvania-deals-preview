@@ -25,3 +25,23 @@
   :root[data-site-design=magazine] #app>.section-head:has(>.heading-mascot){padding-inline:6px;column-gap:3px}
   :root[data-site-design=magazine] #app>.section-head:has(>.heading-mascot)>h1::before{font-size:18px}
 }
+
+/* Placement comparisons. The original count-adjacent trial remains the default. */
+/* A: treat the character as the leading illustration of the page heading. */
+:root[data-heading-placement=leading] #app>.section-head>.heading-mascot{
+  order:-1;
+}
+@media(min-width:641px){
+  :root[data-heading-placement=leading] #app>.section-head>.heading-mascot{--mascot-size:56px}
+}
+/* B: group the illustration with the title, leaving the count independent. */
+:root[data-heading-placement=title] #app>.section-head:has(>.heading-mascot)>h1{
+  flex:0 1 auto;
+}
+:root[data-heading-placement=title] #app>.section-head>.heading-mascot{
+  margin-right:auto;
+}
+@media(min-width:1024px){
+  /* The space above the title here is empty, so let the head peek above the bar. */
+  :root[data-heading-placement=title] #app>.section-head>.heading-mascot{--mascot-size:76px}
+}
