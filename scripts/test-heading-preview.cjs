@@ -39,7 +39,7 @@ async function main(){
     for(const mode of ['count','leading','title','corner']) for(const [page,character,card] of [['games','vaal','.game-card:not(.skeleton-card)'],['blog','medi','.post-card']]){
       await call('Page.navigate',{url:m+'?heading='+mode+'#'+page});
       await wait('document.documentElement?.dataset.headingPlacement==="'+mode+'" && document.documentElement?.dataset.sitePage==="'+page+'" && document.querySelector(".heading-mascot-'+character+'") && document.querySelector('+JSON.stringify(card)+')');
-      const result=await ev(`(()=>{const head=document.querySelector('#app>.section-head'), h=head.querySelector('h1'), art=head.querySelector('.heading-mascot'), count=head.querySelector('.compact-counts,#post-count'), rect=x=>x.getBoundingClientRect(), b=rect(head), a=rect(art), c=rect(count), t=rect(h), s=getComputedStyle(art);return {height:b.height,artWidth:a.width,artHeight:a.height,headerTop:document.querySelector('.site-header').getBoundingClientRect().bottom,artTop:a.top,artBottom:a.bottom,barBottom:b.bottom,titleLeft:t.left,titleRight:t.right,artLeft:a.left,artRight:a.right,countLeft:c.left,countRight:c.right,barRight:b.right,artCount:document.querySelectorAll('.heading-mascot').length,titleFits:h.scrollWidth<=h.clientWidth+1,overflow:document.documentElement.scrollWidth>innerWidth+1,position:s.backgroundPosition,image:s.backgroundImage,headerCollision:[...document.querySelectorAll('.site-header .brand,.site-header nav')].some(x=>{const r=rect(x);return a.left<r.right&&a.right>r.left&&a.top<r.bottom&&a.bottom>r.top})}})()`);
+      const result=await ev(`(()=>{const head=document.querySelector('#app>.section-head'), h=head.querySelector('h1'), art=head.querySelector('.heading-mascot'), count=head.querySelector('.compact-counts,#post-count'), rect=x=>x.getBoundingClientRect(), b=rect(head), a=rect(art), c=rect(count), t=rect(h), s=getComputedStyle(art);return {height:b.height,barTop:b.top,artWidth:a.width,artHeight:a.height,headerTop:document.querySelector('.site-header').getBoundingClientRect().bottom,artTop:a.top,artBottom:a.bottom,barBottom:b.bottom,titleLeft:t.left,titleRight:t.right,artLeft:a.left,artRight:a.right,countLeft:c.left,countRight:c.right,barRight:b.right,artCount:document.querySelectorAll('.heading-mascot').length,titleFits:h.scrollWidth<=h.clientWidth+1,overflow:document.documentElement.scrollWidth>innerWidth+1,position:s.backgroundPosition,image:s.backgroundImage,headerCollision:[...document.querySelectorAll('.site-header .brand,.site-header nav')].some(x=>{const r=rect(x);return a.left<r.right&&a.right>r.left&&a.top<r.bottom&&a.bottom>r.top})}})()`);
       console.log(width,mode,page,JSON.stringify(result));
       assert.equal(result.height,width<=640?54:50);
       assert.ok(result.artWidth>=32 && Math.abs(result.artHeight-result.artWidth)<1 && result.artCount===1);
@@ -51,8 +51,9 @@ async function main(){
       else assert.ok(result.artTop>=result.headerTop-2,JSON.stringify(result));
       assert.ok(result.position.startsWith(page==='games'?'0%':'100%'));
       if(mode==='corner'){
-        const size=width>=1024?66:width<=359?40:width<=640?52:56;
+        const size=width>=1024?66:width<=359?56:width<=640?66:56;
         assert.ok(result.image.includes('image-set('));
+        if(width<=640)assert.ok(result.artTop<result.barTop,JSON.stringify(result));
         // The CSS must supply correctly prefiltered WebP sprites for standard and Retina screens.
         for(const dpr of [1,2,3]){
           const sprite='heading-corner-'+size+'-'+dpr+'x.webp';
