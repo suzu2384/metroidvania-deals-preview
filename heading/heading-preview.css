@@ -92,6 +92,7 @@
 }
 @media(max-width:359px){
   :root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head:has(>.heading-mascot){--corner-inset:41px;--corner-shift:6px;column-gap:3px;margin-top:8px}
+  :root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head:has(>.heading-mascot)>h1::before{font-size:16px}
   :root[data-site-design=magazine][data-heading-placement=corner][data-site-page=blog] #app>.section-head:has(>.heading-mascot){--corner-inset:37px}
   :root[data-site-design=magazine][data-heading-placement=corner] #app>.section-head>.heading-mascot{--mascot-size:56px;background-image:url("./heading-corner-56-1x.webp");background-image:image-set(url("./heading-corner-56-1x.webp") 1x,url("./heading-corner-56-2x.webp") 2x,url("./heading-corner-56-3x.webp") 3x)}
 }
