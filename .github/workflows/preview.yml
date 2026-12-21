@@ -85,6 +85,20 @@ jobs:
           python3 scripts/build-heading-preview.py
           node --check _site/mascot-heading/assets/app.js
           node scripts/test-heading-preview.cjs
+      - uses: actions/checkout@v4
+        with:
+          repository: suzu2384/metroidvania-deals
+          ref: ca1bdfde8a22e3fd8ec5846dedc789d0cfc13063
+          path: share-production
+          persist-credentials: false
+      - name: Build share preview
+        run: |
+          cd share-production
+          python3 scripts/generate-site-data.py
+          python3 scripts/validate-data.py
+          cd ..
+          python3 scripts/build-share-preview.py
+          node --check _site/share/assets/app.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
