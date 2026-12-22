@@ -121,9 +121,10 @@ jobs:
               shutil.copytree(src/name,out/name)
           html=(src/'index.html').read_text()
           html=re.sub(r'<link\b[^>]*rel="(?:canonical|alternate|manifest)"[^>]*>','',html)
-          html=html.replace('</head>','<meta name="robots" content="noindex,nofollow,noarchive"><style>.last-check-preview{max-width:1120px;margin:0 auto;padding:3px 24px 4px;text-align:right;font-size:11px;line-height:1.4;color:#626b78;box-sizing:border-box}@media(max-width:640px){.last-check-preview{padding:2px 12px 3px}}</style></head>')
+          html=html.replace('</head>','<meta name="robots" content="noindex,nofollow,noarchive"><style>:root[data-site-design=magazine] .header-inner .brand{flex-direction:column;align-items:flex-end;gap:0}:root[data-site-design=magazine] .header-inner .brand .site-approved-logo{max-width:100%;height:auto}.last-check-preview{display:block;text-align:right;font-size:10px;line-height:1.2;color:#626b78;font-weight:400;white-space:nowrap;text-decoration:none}@media(max-width:640px){.last-check-preview{font-size:9px}}</style></head>')
           assert html.count('</header>')==1
-          html=html.replace('</header>','<div class="last-check-preview">セール情報 最終確認：<time datetime="2026-12-22">2026/12/22</time></div></header>')
+          html=html.replace('</a><div class="header-actions">','<span class="last-check-preview">セール情報 最終確認：<time datetime="2026-12-22">2026/12/22</time></span></a><div class="header-actions">')
+          assert html.count('class="last-check-preview"')==1
           html=html.replace('meva-library','meva-date-preview-library').replace('meva-theme','meva-date-preview-theme')
           (out/'index.html').write_text(html)
           app=out/'assets/app.js'
