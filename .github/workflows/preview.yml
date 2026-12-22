@@ -99,6 +99,37 @@ jobs:
           cd ..
           python3 scripts/build-share-preview.py
           node --check _site/share/assets/app.js
+      - uses: actions/checkout@v4
+        with:
+          repository: suzu2384/metroidvania-deals
+          ref: main
+          path: date-production
+          persist-credentials: false
+      - name: Build last-check date layout preview
+        run: |
+          cd date-production
+          python3 scripts/generate-site-data.py
+          python3 scripts/validate-data.py
+          cd ..
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil, re
+          src=Path('date-production')
+          out=Path('_site/last-check')
+          out.mkdir()
+          for name in ('assets','data'):
+              shutil.copytree(src/name,out/name)
+          html=(src/'index.html').read_text()
+          html=re.sub(r'<link\b[^>]*rel="(?:canonical|alternate|manifest)"[^>]*>','',html)
+          html=html.replace('</head>','<meta name="robots" content="noindex,nofollow,noarchive"><style>.last-check-preview{max-width:1120px;margin:0 auto;padding:3px 24px 4px;text-align:right;font-size:11px;line-height:1.4;color:#626b78;box-sizing:border-box}@media(max-width:640px){.last-check-preview{padding:2px 12px 3px}}</style></head>')
+          assert html.count('</header>')==1
+          html=html.replace('</header>','<div class="last-check-preview">セール情報 最終確認：<time datetime="2026-12-22">2026/12/22</time></div></header>')
+          html=html.replace('meva-library','meva-date-preview-library').replace('meva-theme','meva-date-preview-theme')
+          (out/'index.html').write_text(html)
+          app=out/'assets/app.js'
+          app.write_text(app.read_text().replace('meva-library','meva-date-preview-library').replace('meva-theme','meva-date-preview-theme'))
+          PY
+          node --check _site/last-check/assets/app.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
