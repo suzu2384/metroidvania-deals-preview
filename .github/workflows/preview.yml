@@ -131,6 +131,29 @@ jobs:
           app.write_text(app.read_text().replace('meva-library','meva-date-preview-library').replace('meva-theme','meva-date-preview-theme'))
           PY
           node --check _site/last-check/assets/app.js
+      - name: Build no-new-sale notice preview
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil,re
+          src=Path('date-production')
+          out=Path('_site/no-new-sale')
+          out.mkdir()
+          for name in ('assets','data'):
+              shutil.copytree(src/name,out/name)
+          html=(src/'index.html').read_text()
+          html=re.sub(r'<link\b[^>]*rel="(?:canonical|alternate|manifest)"[^>]*>','',html)
+          html=html.replace('</head>','<meta name="robots" content="noindex,nofollow,noarchive"><style>.explore-notice{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;margin:8px 0;padding:9px 12px;border:1px solid #d9e0ea;border-left:3px solid #e4bc43;border-radius:6px;background:#fff;color:#214b91;font-size:13px;line-height:1.5}.explore-notice strong{font-size:11px;white-space:nowrap}.explore-notice span{color:#34465c}@media(max-width:640px){.explore-notice{padding:7px 9px;gap:2px 8px;font-size:12px}}</style></head>')
+          html=html.replace('meva-library','meva-notice-preview-library').replace('meva-theme','meva-notice-preview-theme')
+          (out/'index.html').write_text(html)
+          app=out/'assets/app.js'
+          s=app.read_text().replace('meva-library','meva-notice-preview-library').replace('meva-theme','meva-notice-preview-theme')
+          needle='<div id="post-results"></div>'
+          assert s.count(needle)==1
+          s=s.replace(needle,'<aside class="explore-notice" aria-label="本日の探索報告"><strong>ヴァールの探索報告</strong><span>今日もチェック完了！ 新しいセールや追加値下げはなかったよ～。</span></aside>'+needle)
+          app.write_text(s)
+          PY
+          node --check _site/no-new-sale/assets/app.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
