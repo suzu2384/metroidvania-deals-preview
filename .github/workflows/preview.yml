@@ -143,14 +143,16 @@ jobs:
               shutil.copytree(src/name,out/name)
           html=(src/'index.html').read_text()
           html=re.sub(r'<link\b[^>]*rel="(?:canonical|alternate|manifest)"[^>]*>','',html)
-          html=html.replace('</head>','<meta name="robots" content="noindex,nofollow,noarchive"><style>.explore-notice{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;margin:8px 0;padding:9px 12px;border:1px solid #d9e0ea;border-left:3px solid #e4bc43;border-radius:6px;background:#fff;color:#214b91;font-size:13px;line-height:1.5}.explore-notice strong{font-size:11px;white-space:nowrap}.explore-notice span{color:#34465c}@media(max-width:640px){.explore-notice{padding:7px 9px;gap:2px 8px;font-size:12px}}</style></head>')
+          html=html.replace('</head>','<meta name="robots" content="noindex,nofollow,noarchive"><style>.explore-card .explore-cover{display:flex;align-items:center;justify-content:center;background:#214b91;min-height:100px;overflow:hidden}.explore-card .explore-cover img{display:block;width:110px;height:110px;object-fit:contain;object-position:left bottom}.explore-card .post-body p{display:block;min-height:0}.explore-card .explore-label{font-size:11px;font-weight:800;color:#214b91}@media(max-width:640px){:root[data-site-design=magazine] .posts>.explore-card:first-child{grid-column:1/-1;display:grid;grid-template-columns:100px minmax(0,1fr)}:root[data-site-design=magazine] .posts>.explore-card:first-child .explore-cover{min-height:100px;padding:0;border-right:3px solid #f0c84b;border-bottom:0}:root[data-site-design=magazine] .posts>.explore-card:first-child h3{font-size:16px}.explore-card .explore-cover img{width:96px;height:96px}}</style></head>')
           html=html.replace('meva-library','meva-notice-preview-library').replace('meva-theme','meva-notice-preview-theme')
           (out/'index.html').write_text(html)
           app=out/'assets/app.js'
           s=app.read_text().replace('meva-library','meva-notice-preview-library').replace('meva-theme','meva-notice-preview-theme')
-          needle='<div id="post-results"></div>'
+          needle="  const more=document.querySelector('#more-posts');"
           assert s.count(needle)==1
-          s=s.replace(needle,'<aside class="explore-notice" aria-label="本日の探索報告"><strong>ヴァールの探索報告</strong><span>今日もチェック完了！ 新しいセールや追加値下げはなかったよ～。</span></aside>'+needle)
+          assert (out/'assets/heading-corner-66-3x.webp').exists()
+          card='<article class="post-card explore-card"><div class="post-cover explore-cover"><img src="./assets/heading-corner-66-3x.webp" alt="ヴァール"></div><div class="post-body"><time datetime="2026-12-22">2026-12-22</time><h3>本日の探索報告</h3><p>今日も探索完了〜！ 新しいセールも追加値下げもなかったよ。開催中のセールはゲーム一覧でチェックしてね！</p><span class="explore-label">ヴァールのセール巡回</span></div></article>'
+          s=s.replace(needle,"  if(!q&&!tag){const grid=target.querySelector('.posts');if(grid)grid.insertAdjacentHTML('afterbegin',"+repr(card)+");}\\n"+needle)
           app.write_text(s)
           PY
           node --check _site/no-new-sale/assets/app.js
