@@ -152,10 +152,27 @@ jobs:
           assert s.count(needle)==1
           assert (out/'assets/heading-corner-66-3x.webp').exists()
           card='<article class="post-card explore-card"><div class="post-cover explore-cover"><img src="./assets/heading-corner-66-3x.webp" alt="ヴァール"></div><div class="post-body"><time datetime="2026-12-22">2026-12-22</time><h3>本日の探索報告</h3><p>今日も探索完了〜！ 新しいセールも追加値下げもなかったよ。開催中のセールはゲーム一覧でチェックしてね！</p><span class="explore-label">ヴァールのセール巡回</span></div></article>'
-          s=s.replace(needle,"  if(!q&&!tag){const grid=target.querySelector('.posts');if(grid)grid.insertAdjacentHTML('afterbegin',"+repr(card)+");}\\n"+needle)
+          s=s.replace(needle,"  if(!q&&!tag){const grid=target.querySelector('.posts');if(grid)grid.insertAdjacentHTML('afterbegin',"+repr(card)+");}\n"+needle)
           app.write_text(s)
           PY
           node --check _site/no-new-sale/assets/app.js
+      - uses: actions/checkout@v4
+        with:
+          repository: suzu2384/metroidvania-deals
+          ref: 2c7a2edd04084b5dc014c1bc9600c1b87564bf03
+          path: history-production
+          persist-credentials: false
+      - name: Build standalone all-platform price history preview
+        run: |
+          cd history-production
+          python3 scripts/generate-site-data.py
+          python3 scripts/validate-data.py
+          python3 scripts/generate-seo.py
+          python3 scripts/generate-seo.py --validate
+          cd ..
+          python3 scripts/build-price-history-preview.py
+          node --check _site/price-history/assets/app.js
+          node scripts/test-price-history-preview.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -1,0 +1,22 @@
+
+/* Platform comparison: same colors in the chart and its summary. */
+.price-history-panel [data-platform=Switch]{--history-color:#be343d}
+.price-history-panel [data-platform=PS]{--history-color:#245cc4}
+.price-history-panel [data-platform=Steam]{--history-color:#39475c}
+.price-history-panel [data-platform=Xbox]{--history-color:#38743f}
+:root[data-theme=dark] .price-history-panel [data-platform=Switch]{--history-color:#ff8b92}
+:root[data-theme=dark] .price-history-panel [data-platform=PS]{--history-color:#86aaff}
+:root[data-theme=dark] .price-history-panel [data-platform=Steam]{--history-color:#c8cdd9}
+:root[data-theme=dark] .price-history-panel [data-platform=Xbox]{--history-color:#87d393}
+.price-history-panel .history-point{fill:var(--history-color,var(--teal))}
+.history-swatch{display:inline-block;width:.72em;height:.72em;background:var(--history-color);border-radius:50%;margin-right:.35em;vertical-align:baseline}
+.history-platform-stats{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;font-variant-numeric:tabular-nums}
+.history-platform-stats th,.history-platform-stats td{border-bottom:1px solid var(--line);padding:5px 3px;text-align:right;vertical-align:middle}
+.history-platform-stats th:first-child{text-align:left;width:20%}
+.history-platform-stats th:last-child{width:15%}
+.history-platform-stats thead th{font-size:10px;color:var(--muted)}
+.history-platform-stats tbody th{font-weight:700;white-space:nowrap}
+.history-platform-stats small{display:block;font-size:10px;color:var(--muted)}
+.history-platform-stats td[colspan]{text-align:center}
+.history-records td:has(.history-swatch){white-space:nowrap}
+@media(max-width:400px){.history-platform-stats{font-size:11px}.history-platform-stats th:first-child{width:22%}.history-platform-stats th,.history-platform-stats td{padding:4px 2px}.history-platform-stats thead th{font-size:9px}.history-platform-stats small{font-size:9px}}
